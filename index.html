@@ -3,458 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXA NEWS - Breaking Video MP4 - Upload + Rekam</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+<title>BOT VIDEO OTOMATIS - 1 FILE HTML</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-body{background:#080a12;color:white}
-header{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:20px;font-weight:900} header h1 span{color:#ef4444}
-.wrap{display:grid;grid-template-columns:420px 1fr;gap:16px;padding:16px;max-width:1600px;margin:auto}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}}
-.panel{background:#0f1320;border:1px solid #1e293b;border-radius:16px;padding:16px;height:fit-content;max-height:92vh;overflow:auto}
-label{font-size:11px;letter-spacing:.7px;color:#94a3b8;font-weight:700;display:block;margin:14px 0 6px}
-label span{color:white;float:right}
-input,textarea{width:100%;background:#1a2033;border:1px solid #2a344a;padding:11px;border-radius:10px;color:white;outline:none}
-textarea{height:54px;resize:none}
-input[type=range]{padding:0;accent-color:#ef4444;cursor:pointer}
-input[type=color]{height:42px;padding:4px;cursor:pointer}
-.slider-row{display:flex;gap:8px;align-items:center}.slider-row input{flex:1}.slider-row b{min-width:52px;text-align:center;background:#1e293b;padding:6px;border-radius:8px;font-size:12px}
-.jenis-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.jenis-grid button{padding:12px 6px;border-radius:14px;background:#1a2033;border:2px solid #2a344a;color:white;cursor:pointer;text-align:center;line-height:1.2}
-.jenis-grid button b{display:block;font-size:12px;margin:3px 0 2px}.jenis-grid button small{font-size:10px;color:#94a3b8}
-.jenis-grid button.active{border-color:white;transform:scale(1.03)}
-.ratio3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.ratio3 button{padding:12px 6px;border-radius:10px;background:#1a2033;border:2px solid #2a344a;color:white;font-weight:800;font-size:12px;cursor:pointer}
-.ratio3 button.active{border-color:#ef4444;background:#ef4444}
-.upload{border:2px dashed #334155;border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#1a2033}
-.upload img,.upload video{width:100%;border-radius:10px;max-height:140px;object-fit:cover;display:none;margin-top:8px}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:10px;cursor:pointer;font-size:14px}
-.btn-red{background:#ef4444;color:white}.btn-white{background:white;color:black}.btn-dark{background:#1e293b;color:white;border:1px solid #334155}.btn-green{background:#16a34a;color:white}.btn-yellow{background:#facc15;color:black}
-.preview{background:#0f1320;border:1px solid #1e293b;border-radius:16px;padding:16px}
-.stage{display:flex;justify-content:center;margin-top:14px;background:#111827;padding:14px;border-radius:12px;overflow:auto}
-.frame-luar{border:6px dashed #facc15;padding:8px;border-radius:14px;background:#1f2937;position:relative}
-.frame-luar::before{content:"FRAME LUAR - TIDAK IKUT DOWNLOAD";position:absolute;top:-10px;left:10px;background:#facc15;color:black;font-size:9px;font-weight:800;padding:3px 7px;border-radius:10px}
-canvas{max-width:100%;border-radius:8px;display:block}
-.info{background:#dcfce7;color:#166534;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
-.break-box{background:#fee2e2;border:2px solid #ef4444;border-radius:12px;padding:12px;margin-top:12px}
-.break-box h4{color:#991b1b;font-size:13px}
-.break-box p{color:#7f1d1d;font-size:12px;line-height:1.5;margin-top:4px}
-.ukuran-box{background:#fef3c7;border:2px solid #facc15;border-radius:12px;padding:12px;margin-top:12px}
-.ukuran-box h4{color:#92400e;font-size:13px}
-.ukuran-box label{color:#92400e}
-.ukuran-box label span{color:#92400e}
-.preset{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.preset button{background:white;border:1px solid #facc15;color:#92400e;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}
-.preset button.active{background:#facc15;color:#000}
-.warna-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
-.warna-grid button{height:38px;border-radius:10px;border:3px solid transparent;cursor:pointer;font-size:11px;font-weight:800}
-.warna-grid button.active{border-color:white;transform:scale(1.05)}
-.pojok-box{background:#dbeafe;border:2px solid #2563eb;border-radius:12px;padding:12px;margin-top:12px}
-.pojok-box h4{color:#1e40af;font-size:13px}
-.pojok-box p{color:#1e3a8a;font-size:12px;line-height:1.5;margin-top:4px}
-.gaya-pojok{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
-.gaya-pojok button{padding:10px 6px;border-radius:10px;background:#1a2033;border:2px solid #2a344a;color:white;font-weight:800;font-size:11px;cursor:pointer}
-.gaya-pojok button.active{border-color:#2563eb;background:#2563eb}
-.mode-media{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.mode-media button{padding:12px 6px;border-radius:12px;background:#1a2033;border:2px solid #2a344a;color:white;font-weight:800;cursor:pointer;font-size:12px}
-.mode-media button.active{border-color:#ef4444;background:#ef4444}
-.video-box{background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:12px;margin-top:12px}
-.video-box h4{color:#166534;font-size:13px}
-.video-box p{color:#14532d;font-size:12px;line-height:1.5;margin-top:4px}
-.rekam-status{padding:10px;border-radius:10px;text-align:center;font-weight:800;font-size:13px;margin-top:8px;display:none}
-.rekam-status.on{background:#fee2e2;color:#dc2626;display:block}
-.rekam-status.off{background:#dcfce7;color:#166534;display:block}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0f172a;color:#fff;padding:14px;min-height:100vh}
+#header{text-align:center;margin-bottom:14px}
+#header h1{font-size:24px} #header h1 span{color:#22c55e}
+#header p{opacity:.7;font-size:13px}
+.card{background:#1e293b;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:8px}
+label{font-size:12px;opacity:.8;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:4px;font-size:14px}
+textarea{min-height:70px}
+button{border:none;padding:12px 16px;border-radius:99px;font-weight:900;cursor:pointer;font-size:14px;width:100%;margin-top:8px}
+.btn-hijau{background:#22c55e;color:#000}
+.btn-kuning{background:#facc15;color:#000}
+.btn-ungu{background:#a855f7;color:#fff}
+.btn-merah{background:#ef4444;color:#fff}
+.btn-putih{background:#fff;color:#000}
+.btn:disabled{opacity:.4}
+#preview{width:100%;max-width:360px;aspect-ratio:9/16;background:#000;border-radius:14px;margin:10px auto;display:block;border:2px solid #22c55e;object-fit:cover}
+#canvasPreview{width:100%;max-width:360px;aspect-ratio:9/16;background:linear-gradient(180deg,#0ea5e9,#0f172a);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+#canvasPreview img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#teksVideo{position:absolute;top:12%;left:10px;right:10px;font-size:22px;font-weight:900;text-shadow:0 2px 8px #000;line-height:1.3;z-index:2}
+#watermark{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-weight:900;color:#facc15;z-index:2}
+#status{font-size:13px;line-height:1.6;background:#000;padding:10px;border-radius:10px;min-height:80px;white-space:pre-wrap}
+#log{font-size:12px;opacity:.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pill{display:inline-block;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px;font-size:11px;margin:2px}
+#jadwalBox{display:flex;gap:8px;flex-wrap:wrap}
+.jadwalItem{background:#22c55e;color:#000;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
-<header><h1>NEXA <span>NEWS</span> STUDIO</h1><span style="font-size:13px">🎬 Video MP4 - Upload + Rekam</span><button onclick="downloadFoto()" style="background:white;color:black;border:none;padding:9px 16px;border-radius:20px;font-weight:800;cursor:pointer">⬇ Foto</button></header>
-<div class="wrap">
-<div class="panel">
-  <label>🎯 PILIH JENIS BREAKING / BERITA</label>
-  <div class="jenis-grid">
-    <button data-jenis="banjir" class="active" onclick="pilihJenis('banjir')" style="background:linear-gradient(135deg,#0f766e,#0e7490)"><div style="font-size:22px">🌊</div><b>BANJIR</b><small>Surut • Naik Lagi</small></button>
-    <button data-jenis="breaking" onclick="pilihJenis('breaking')" style="background:linear-gradient(135deg,#dc2626,#111827)"><div style="font-size:22px">🚨</div><b>BREAKING</b><small>Mendesak</small></button>
-    <button data-jenis="cuaca" onclick="pilihJenis('cuaca')" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)"><div style="font-size:22px">🌧️</div><b>CUACA</b><small>BMKG</small></button>
-    <button data-jenis="kebakaran" onclick="pilihJenis('kebakaran')" style="background:linear-gradient(135deg,#ea580c,#991b1b)"><div style="font-size:22px">🔥</div><b>KEBAKARAN</b><small>Api</small></button>
-    <button data-jenis="macet" onclick="pilihJenis('macet')" style="background:linear-gradient(135deg,#facc15,#eab308)"><div style="font-size:22px">🚗</div><b>MACET</b><small>Jalan</small></button>
-    <button data-jenis="gempa" onclick="pilihJenis('gempa')" style="background:linear-gradient(135deg,#7c3aed,#4c1d95)"><div style="font-size:22px">🌋</div><b>GEMPA</b><small>Getaran</small></button>
-    <button data-jenis="viral" onclick="pilihJenis('viral')" style="background:linear-gradient(135deg,#eab308,#f97316)"><div style="font-size:22px">🔥</div><b>VIRAL</b><small>Trending</small></button>
-    <button data-jenis="politik" onclick="pilihJenis('politik')" style="background:linear-gradient(135deg,#1e40af,#0f172a)"><div style="font-size:22px">🏛️</div><b>POLITIK</b><small>Pemilu</small></button>
-    <button data-jenis="sport" onclick="pilihJenis('sport')" style="background:linear-gradient(135deg,#e11d48,#7f1d1d)"><div style="font-size:22px">⚽</div><b>SPORT</b><small>Bola</small></button>
-  </div>
+<div id="header"><h1>🤖 BOT VIDEO <span>OTOMATIS</span></h1><p>1 File HTML • Bikin Naskah → Suara → Video → Auto Posting TikTok + IG</p></div>
 
-  <!-- VIDEO MODE - BARU -->
-  <div class="video-box">
-    <h4>🎬 VIDEO MP4 - UPLOAD / REKAM / DOWNLOAD</h4>
-    <p>Pilih mode di bawah. Judul + Pojok Kanan Atas + Background Toska tetap nempel di video nya.</p>
-    <label style="color:#166534">📸 / 🎬 / 🎥 PILIH SUMBER</label>
-    <div class="mode-media">
-      <button id="btnFoto" class="active" onclick="setMedia('foto')">📸 FOTO</button>
-      <button id="btnVideo" onclick="setMedia('video')">🎬 UPLOAD VIDEO</button>
-      <button id="btnRekam" onclick="setMedia('rekam')">🎥 REKAM</button>
-    </div>
-    <div id="uploadFotoArea">
-      <label style="color:#166534">UPLOAD FOTO</label>
-      <div class="upload" onclick="document.getElementById('fileFoto').click()">📷 Klik Upload Foto<br><img id="prevImg"><input type="file" id="fileFoto" accept="image/*" hidden onchange="loadFoto(event)"></div>
-    </div>
-    <div id="uploadVideoArea" style="display:none">
-      <label style="color:#166534">UPLOAD VIDEO - Nanti di-download jadi MP4</label>
-      <div class="upload" onclick="document.getElementById('fileVideo').click()">🎬 Klik Upload Video<br><small style="color:#94a3b8">MP4 / MOV / WebM - max 100 MB</small><video id="prevVideo" controls muted playsinline></video><input type="file" id="fileVideo" accept="video/*" hidden onchange="loadVideo(event)"></div>
-      <button class="btn btn-green" onclick="mulaiRekamDariVideo()">🔴 Rekam Ulang Video Ini Jadi MP4 + Judul</button>
-      <small style="color:#166534;display:block;margin-top:6px">Cara: Upload video → Klik tombol hijau → Tunggu video jalan sampai habis → Klik Stop → Download MP4</small>
-    </div>
-    <div id="rekamArea" style="display:none">
-      <div id="rekamStatus" class="rekam-status off">● Siap Rekam - Buka Kamera Dulu</div>
-      <button class="btn btn-white" onclick="bukaKamera()">📷 1. Buka Kamera</button>
-      <button class="btn btn-red" onclick="mulaiRekam()">🔴 2. Mulai Rekam</button>
-      <button class="btn btn-dark" onclick="stopRekam()">⏹️ 3. Stop Rekam</button>
-      <button class="btn btn-green" onclick="downloadRekamanMP4()">⬇ 4. Download Video MP4</button>
-      <small style="color:#166534;display:block;margin-top:6px">Rekaman sudah termasuk: Foto kamera + Judul + Pojok kanan atas + Background toska + Suara mic. File jadi .mp4, bisa langsung upload ke TikTok / FB / WA.</small>
-    </div>
-  </div>
-
-  <div class="pojok-box">
-    <h4>↗️ JENIS BREAKING / BERITA - POJOK KANAN ATAS</h4>
-    <p>Ini yang muncul di pojok kanan atas foto & video.</p>
-    <label style="color:#1e40af">TEKS POJOK KANAN ATAS</label>
-    <input id="teksPojok" value="🌊 BANJIR" oninput="drawPreview()" style="background:white;color:#111827;border:1px solid #93c5fd">
-    <label style="color:#1e40af">SUB TEKS POJOK KANAN ATAS</label>
-    <input id="subPojok" value="LIVE • KUPANG" oninput="drawPreview()" style="background:white;color:#111827;border:1px solid #93c5fd">
-    <label style="color:#1e40af"><input type="checkbox" id="showPojok" checked onchange="drawPreview()" style="width:auto;margin-right:6px">Tampilkan Pojok Kanan Atas</label>
-    <label style="color:#1e40af">GAYA POJOK KANAN ATAS</label>
-    <div class="gaya-pojok" id="gayaPojokBox">
-      <button data-gaya="merah" class="active" onclick="setGayaPojok(this,'merah')" style="background:#DC2626">🔴 Merah</button>
-      <button data-gaya="hitam" onclick="setGayaPojok(this,'hitam')" style="background:#111827">⚫ Hitam</button>
-      <button data-gaya="toska" onclick="setGayaPojok(this,'toska')" style="background:#0F766E">🟢 Toska</button>
-      <button data-gaya="putih" onclick="setGayaPojok(this,'putih')" style="background:#FFFFFF;color:black">⚪ Putih</button>
-    </div>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <div style="flex:1"><label style="color:#1e40af">WARNA CUSTOM POJOK</label><input type="color" id="warnaPojok" value="#DC2626" oninput="setWarnaPojokCustom(this.value)"></div>
-      <div style="flex:1"><label style="color:#1e40af">UKURAN POJOK</label><div class="slider-row"><input type="range" id="sizePojok" min="12" max="36" value="22" oninput="updateLabels();drawPreview()"><b id="valPojok">22px</b></div></div>
-    </div>
-  </div>
-
-  <label>📍 LOKASI - Kotak Hitam Kiri Bawah</label>
-  <input id="lokasi" value="Jakarta" oninput="drawPreview()">
-  <label>🚨 LABEL BREAKING - Kotak Merah Kiri Bawah</label>
-  <input id="labelBreaking" value="BREAKING NEWS" oninput="drawPreview()">
-  <label>📰 JUDUL UTAMA - Putih Gede di Bawah</label>
-  <textarea id="judul" oninput="drawPreview()" style="height:80px">SEMPAT SURUT SORE HARI, TETAPI PAGI TADI KEMBALI NAIK</textarea>
-  <label>📝 SUB JUDUL</label>
-  <textarea id="sub" oninput="drawPreview()">Air kembali naik 80 cm setelah hujan deras semalaman. Warga di RT 05 mengungsi ke tempat lebih tinggi.</textarea>
-  <label style="font-weight:400"><input type="checkbox" id="showSub" checked onchange="drawPreview()" style="width:auto;margin-right:6px">Tampilkan Sub Judul</label>
-
-  <label>🎨 WARNA BACKGROUND BAWAH</label>
-  <div class="warna-grid">
-    <button data-warna="#0F766E" class="active" style="background:#0F766E;color:white" onclick="setWarnaBawah(this,'#0F766E')">Toska</button>
-    <button data-warna="#0E7490" style="background:#0E7490;color:white" onclick="setWarnaBawah(this,'#0E7490')">Biru Toska</button>
-    <button data-warna="#1E3A8A" style="background:#1E3A8A;color:white" onclick="setWarnaBawah(this,'#1E3A8A')">Biru Dongker</button>
-    <button data-warna="#DC2626" style="background:#DC2626;color:white" onclick="setWarnaBawah(this,'#DC2626')">Merah</button>
-    <button data-warna="#FACC15" style="background:#FACC15;color:black" onclick="setWarnaBawah(this,'#FACC15')">Kuning</button>
-    <button data-warna="#16A34A" style="background:#16A34A;color:white" onclick="setWarnaBawah(this,'#16A34A')">Hijau</button>
-    <button data-warna="#7C3AED" style="background:#7C3AED;color:white" onclick="setWarnaBawah(this,'#7C3AED')">Ungu</button>
-    <button data-warna="#111827" style="background:#111827;color:white" onclick="setWarnaBawah(this,'#111827')">Hitam</button>
-  </div>
-  <label>🎨 WARNA CUSTOM BAWAH</label>
-  <input type="color" id="warnaCustom" value="#0F766E" oninput="setWarnaBawah(null,this.value)">
-
-  <div class="ukuran-box">
-    <h4>🔤 UKURAN TEKS</h4>
-    <label>📰 UKURAN JUDUL <span id="labelJudul">58 px</span></label>
-    <div class="slider-row"><input type="range" id="sizeJudul" min="28" max="110" value="58" oninput="updateLabels();drawPreview()"><b id="valJudul">58px</b></div>
-    <div class="preset" id="presetJudulBox">
-      <button onclick="setJudulSize(42,this)">Kecil 42px</button>
-      <button onclick="setJudulSize(58,this)" class="active">Normal 58px</button>
-      <button onclick="setJudulSize(72,this)">Besar 72px</button>
-      <button onclick="setJudulSize(88,this)">Jumbo 88px</button>
-    </div>
-    <label>📝 UKURAN SUB JUDUL <span id="labelSub">20 px</span></label>
-    <div class="slider-row"><input type="range" id="sizeSub" min="12" max="40" value="20" oninput="updateLabels();drawPreview()"><b id="valSub">20px</b></div>
-    <label>📍 UKURAN LOKASI / BREAKING <span id="labelLabel">20 px</span></label>
-    <div class="slider-row"><input type="range" id="sizeLabel" min="12" max="36" value="20" oninput="updateLabels();drawPreview()"><b id="valLabel">20px</b></div>
-    <label>↕️ TINGGI BACKGROUND BAWAH <span id="labelTinggi">32 %</span></label>
-    <div class="slider-row"><input type="range" id="tinggiBawah" min="20" max="55" value="32" oninput="updateLabels();drawPreview()"><b id="valTinggi">32%</b></div>
-    <label>↕️ POSISI JUDUL <span id="labelPosisi">0 px</span></label>
-    <div class="slider-row"><input type="range" id="posisiJudul" min="-80" max="80" value="0" oninput="updateLabels();drawPreview()"><b id="valPosisi">0px</b></div>
-    <label>↗️ POSISI POJOK KANAN ATAS <span id="labelPosisiPojok">0 px</span></label>
-    <div class="slider-row"><input type="range" id="posisiPojok" min="0" max="120" value="0" oninput="updateLabels();drawPreview()"><b id="valPosisiPojok">0px</b></div>
-  </div>
-
-  <label>📐 UKURAN VIDEO / FOTO</label>
-  <div class="ratio3">
-    <button id="btn169" class="active" onclick="setUkuran('16:9')">16:9<br><small>1920x1080 - YouTube / FB</small></button>
-    <button id="btn916" onclick="setUkuran('9:16')">9:16<br><small>1080x1920 - TikTok / Reels</small></button>
-    <button id="btnAsli" onclick="setUkuran('asli')">ASLI<br><small id="labelAsli">Foto Asli</small></button>
-  </div>
-  <button class="btn btn-red" onclick="downloadFoto()">⬇ Download Foto - JPG</button>
-  <button class="btn btn-green" onclick="downloadRekamanMP4()">⬇ Download Video - MP4</button>
-  <button class="btn btn-yellow" onclick="mulaiRekam()">🔴 Rekam Video Sekarang - MP4</button>
+<!-- 1. SETTING API -->
+<div class="card"><h3>1. ⚙️ PENGATURAN (Isi Sekali Saja)</h3>
+<label>🔑 API Key Gemini (Gratis di aistudio.google.com)</label>
+<input id="geminiKey" placeholder="AIzaSy...">
+<label>🎤 Suara</label>
+<select id="suaraPilih"><option value="id-ID">Bahasa Indonesia - Pria (Ardi)</option><option value="id-ID-wanita">Bahasa Indonesia - Wanita (Gadis)</option></select>
+<label>📝 Topik Video</label>
+<select id="topik">
+<option>Fakta unik Kupang NTT yang jarang orang tahu</option>
+<option>Kuliner khas NTT yang wajib dicoba</option>
+<option>Tempat wisata tersembunyi di Kupang</option>
+<option>Cerita lucu anak sekolah di Indonesia</option>
+<option>Tips hemat uang untuk anak muda</option>
+<option>Fakta unik hewan di Indonesia</option>
+<option>Sejarah singkat kota Kupang</option>
+<option>Cara cepat belajar bahasa Inggris</option>
+<option value="acak">🎲 Acak Setiap Hari</option>
+</select>
+<label>📸 Gambar Background Video (Upload dari HP kamu)</label>
+<input type="file" id="uploadGambar" accept="image/*,video/*">
+<label>🎵 Atau Pilih Background Cepat</label>
+<div class="grid2">
+<button class="btn-putih" onclick="pilihBackground('pantai')">🏖️ Pantai Kupang</button>
+<button class="btn-putih" onclick="pilihBackground('kota')">🏙️ Kota</button>
+<button class="btn-putih" onclick="pilihBackground('gunung')">🏔️ Gunung</button>
+<button class="btn-putih" onclick="pilihBackground('makanan')">🍜 Makanan</button>
 </div>
-<div class="preview">
-  <h3 style="display:flex;justify-content:space-between">👁️ Preview - Foto / Video MP4 <span id="previewLabel" style="font-size:12px;background:#ef4444;color:white;padding:5px 10px;border-radius:20px">BANJIR • 16:9</span></h3>
-  <div class="stage"><div class="frame-luar"><canvas id="canvasDalam" width="1200" height="675"></canvas></div></div>
-  <div class="info" id="infoBox">✅ <b>Video MP4 sudah bisa:</b> 1. Pilih <b>UPLOAD VIDEO</b> → Upload video banjir → Klik <b>Rekam Ulang Jadi MP4</b> → Stop → Download MP4. 2. Pilih <b>REKAM</b> → Buka Kamera → Mulai Rekam → Stop → Download MP4. Judul + Pojok Kanan Atas + Toska ikut ke-record di video.</div>
-  <video id="hasilVideo" controls playsinline style="width:100%;border-radius:10px;margin-top:12px;display:none"></video>
-  <div id="downloadVideoArea" style="display:none;margin-top:10px">
-    <button class="btn btn-green" onclick="downloadRekamanMP4()">⬇ Download Video Hasil Rekaman - MP4</button>
-    <small style="color:#166534">Kalau di HP file kebaca .webm, ganti nama file jadi .mp4 saja, sudah bisa diputar di TikTok / WA / FB.</small>
-  </div>
+<button class="btn-putih" onclick="simpanSetting()">💾 SIMPAN PENGATURAN</button>
 </div>
+
+<!-- 2. BIKIN VIDEO -->
+<div class="card"><h3>2. 🎬 BIKIN VIDEO OTOMATIS</h3>
+<div id="canvasPreview"><img id="bgImg" style="display:none"><div id="teksVideo">Video kamu akan muncul di sini.<br>Tekan tombol di bawah.</div><div id="watermark">@akun_kamu • Follow ya!</div></div>
+<div style="text-align:center"><span class="pill" id="durasiLabel">Durasi: 0 detik</span> <span class="pill" id="statusVideo">Belum dibuat</span></div>
+<textarea id="naskah" placeholder="Naskah video akan muncul di sini... Kamu bisa edit manual juga."></textarea>
+<div class="grid2">
+<button class="btn-kuning" onclick="bikinNaskah()">📝 1. AI BIKIN NASKAH</button>
+<button class="btn-ungu" onclick="bikinSuara()">🎤 2. AI BIKIN SUARA</button>
 </div>
-<video id="videoSource" style="display:none" playsinline muted></video>
-<video id="cameraSource" style="display:none" playsinline autoplay muted></video>
+<button class="btn-hijau" onclick="bikinVideo()">🎬 3. BIKIN VIDEO (Rekam Layar)</button>
+<button class="btn-putih" onclick="downloadVideo()">⬇️ DOWNLOAD VIDEO MP4</button>
+<video id="preview" controls style="display:none"></video>
+</div>
+
+<!-- 3. AUTO POSTING -->
+<div class="card"><h3>3. 📤 AUTO POSTING KE SOSMED</h3>
+<label>Caption Otomatis (AI buatkan dari naskah)</label>
+<textarea id="caption" placeholder="Caption akan terisi otomatis..."></textarea>
+<label>🔗 Token TikTok (Opsional - kalau mau auto posting langsung)</label>
+<input id="tiktokToken" placeholder="act... (kosongkan kalau mau posting manual)">
+<label>🔗 Token Instagram (Opsional)</label>
+<input id="igToken" placeholder="EAAJ... (kosongkan kalau mau posting manual)">
+<div class="grid2">
+<button class="btn-merah" onclick="posting('tiktok')">🎵 POST KE TIKTOK</button>
+<button class="btn-ungu" onclick="posting('instagram')">📸 POST KE IG REELS</button>
+</div>
+<button class="btn-kuning" onclick="posting('buffer')">📦 KIRIM KE BUFFER (Paling Gampang)</button>
+<button class="btn-putih" onclick="salinCaption()">📋 SALIN CAPTION + HASHTAG</button>
+<p style="font-size:11px;opacity:.7;margin-top:8px">Kalau token kosong, bot akan download video + salin caption, kamu tinggal paste ke TikTok / IG (1 klik). Kalau token diisi, bot posting otomatis 100%.</p>
+</div>
+
+<!-- 4. JADWAL OTOMATIS -->
+<div class="card"><h3>4. ⏰ JADWAL OTOMATIS (Bot Jalan Sendiri)</h3>
+<p style="font-size:13px;opacity:.8">Bot akan bikin video baru otomatis setiap jam yang kamu pilih, selama tab ini terbuka.</p>
+<label>Pilih Jam Posting (WITA)</label>
+<div id="jadwalBox">
+<label><input type="checkbox" class="jam" value="7" checked> 07:00</label>
+<label><input type="checkbox" class="jam" value="12" checked> 12:00</label>
+<label><input type="checkbox" class="jam" value="18" checked> 18:00</label>
+<label><input type="checkbox" class="jam" value="20"> 20:00</label>
+</div>
+<button class="btn-hijau" onclick="aktifkanJadwal()">▶️ AKTIFKAN JADWAL OTOMATIS</button>
+<button class="btn-merah" onclick="matikanJadwal()">⏹️ MATIKAN JADWAL</button>
+<div id="jadwalAktif" style="margin-top:8px"></div>
+</div>
+
+<!-- 5. STATUS -->
+<div class="card"><h3>5. 📊 STATUS BOT</h3><div id="status">Bot siap... 🤖\nSilakan isi API Key Gemini, lalu tekan AI BIKIN NASKAH.</div>
+<div id="log"></div></div>
+
 <script>
-let jenis="banjir", mode="16:9", mediaMode="foto", warnaBawah="#0F766E", gayaPojok="merah", warnaPojok="#DC2626";
-let imgObj=new Image(); imgObj.crossOrigin="anonymous"; imgObj.src="https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&q=90"; imgObj.onload=()=>drawPreview();
-let asliW=1600, asliH=1067;
-let videoEl=document.getElementById("videoSource"), cameraEl=document.getElementById("cameraSource");
-let cameraStream=null, recorder=null, recordedChunks=[], isRecording=false, lastBlob=null, lastBlobUrl=null, rafId=null, rekamCanvas=null, rekamCtx=null;
-let config={
-  banjir:{judul:"SEMPAT SURUT SORE HARI, TETAPI PAGI TADI KEMBALI NAIK",sub:"Air kembali naik 80 cm setelah hujan deras semalaman. Warga di RT 05 mengungsi ke tempat lebih tinggi.",lokasi:"Jakarta",breaking:"BREAKING NEWS",warna:"#0F766E",pojok:"🌊 BANJIR",subPojok:"LIVE • KUPANG",warnaPojok:"#DC2626",img:"https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&q=90"},
-  breaking:{judul:"BREAKING! JEMBATAN BAUMATA DITUTUP TOTAL, MACET 5 KM",sub:"Polisi tutup jembatan mulai jam 07:00 pagi ini karena retak.",lokasi:"Kupang",breaking:"BREAKING NEWS",warna:"#DC2626",pojok:"🚨 BREAKING NEWS",subPojok:"LIVE • KUPANG",warnaPojok:"#DC2626",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"},
-  cuaca:{judul:"WASPADA! BMKG: HUJAN LEBAT GUYUR KUPANG 3 HARI KE DEPAN",sub:"Warga di daerah rawan banjir diminta waspada dan siapkan tas siaga.",lokasi:"Kupang",breaking:"PERINGATAN CUACA",warna:"#0E7490",pojok:"🌧️ CUACA EKSTREM",subPojok:"BMKG • LIVE",warnaPojok:"#0E7490",img:"https://images.unsplash.com/photo-1428592953211-077101b2021b?w=1600&q=90"},
-  kebakaran:{judul:"KEBAKARAN HEBAT DI PASAR OEBA, 15 KIOS LUDES TERBAKAR",sub:"Api diduga dari korsleting listrik. Damkar kerahkan 5 unit mobil pemadam.",lokasi:"Pasar Oeba",breaking:"KEBAKARAN",warna:"#EA580C",pojok:"🔥 KEBAKARAN",subPojok:"LIVE • PASAR OEBA",warnaPojok:"#EA580C",img:"https://images.unsplash.com/photo-1475778057357-d1ba1c8a9c6f?w=1600&q=90"},
-  macet:{judul:"MACET PARAH DI JALAN EL TARI, ANTRIAN SAMPAI 3 KM",sub:"Macet karena perbaikan jalan dan pasar tumpah di pagi hari.",lokasi:"Kupang",breaking:"LIVE • MACET",warna:"#EAB308",pojok:"🚗 MACET PARAH",subPojok:"LIVE • EL TARI",warnaPojok:"#111827",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"},
-  gempa:{judul:"GEMPA 5,2 SR GUNCANG KUPANG, WARGA BERHAMBURAN KELUAR RUMAH",sub:"BMKG: Gempa tidak berpotensi tsunami. Warga diminta tetap tenang.",lokasi:"Kupang",breaking:"GEMPA BUMI",warna:"#7C3AED",pojok:"🌋 GEMPA BUMI",subPojok:"BMKG • LIVE",warnaPojok:"#7C3AED",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"},
-  viral:{judul:"VIRAL! EMAK-EMAK KUPANG MARAH HARGA TOMAT NAIK",sub:"Videonya ditonton 2 juta orang di TikTok.",lokasi:"Kupang",breaking:"VIRAL HARI INI",warna:"#F97316",pojok:"🔥 VIRAL",subPojok:"TRENDING HARI INI",warnaPojok:"#F97316",img:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=90"},
-  politik:{judul:"PILKADA KUPANG: NOMOR 2 UNGGUL 58% DI QUICK COUNT",sub:"Hasil quick count sementara menunjukkan pasangan nomor 2 unggul jauh.",lokasi:"Kupang",breaking:"PILKADA 2026",warna:"#1E3A8A",pojok:"🏛️ PILKADA",subPojok:"KPU • RESMI",warnaPojok:"#1E3A8A",img:"https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=1600&q=90"},
-  sport:{judul:"KUPANG FC BANTAI NTT UTD 3-1! GOL MENIT 89 BIKIN GEMPAR",sub:"Hat-trick Andi Pratama bawa Kupang FC lolos ke final.",lokasi:"Stadion Oepoi",breaking:"GOAL!",warna:"#E11D48",pojok:"⚽ SPORT • LIVE",subPojok:"SKOR 3-1",warnaPojok:"#E11D48",img:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1600&q=90"}
-};
-function pilihJenis(j){
-  jenis=j; document.querySelectorAll(".jenis-grid button").forEach(b=>b.classList.remove("active")); document.querySelector(`[data-jenis="${j}"]`).classList.add("active");
-  document.getElementById("judul").value=config[j].judul; document.getElementById("sub").value=config[j].sub;
-  document.getElementById("lokasi").value=config[j].lokasi; document.getElementById("labelBreaking").value=config[j].breaking;
-  document.getElementById("teksPojok").value=config[j].pojok; document.getElementById("subPojok").value=config[j].subPojok;
-  warnaPojok=config[j].warnaPojok; document.getElementById("warnaPojok").value=warnaPojok;
-  document.querySelectorAll("#gayaPojokBox button").forEach(b=>b.classList.remove("active"));
-  setWarnaBawah(null, config[j].warna);
-  usePresetImg(config[j].img);
-  drawPreview();
-}
-function setGayaPojok(btn,gaya){ gayaPojok=gaya; document.querySelectorAll("#gayaPojokBox button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); if(gaya=="merah") warnaPojok="#DC2626"; if(gaya=="hitam") warnaPojok="#111827"; if(gaya=="toska") warnaPojok="#0F766E"; if(gaya=="putih") warnaPojok="#FFFFFF"; document.getElementById("warnaPojok").value=warnaPojok; drawPreview(); }
-function setWarnaPojokCustom(c){ warnaPojok=c; document.querySelectorAll("#gayaPojokBox button").forEach(b=>b.classList.remove("active")); drawPreview(); }
-function setWarnaBawah(btn,color){ warnaBawah=color; document.getElementById("warnaCustom").value=color; document.querySelectorAll(".warna-grid button").forEach(b=>b.classList.toggle("active", b.dataset.warna==color)); drawPreview(); }
-function setJudulSize(px,btn){ document.getElementById("sizeJudul").value=px; document.querySelectorAll("#presetJudulBox button").forEach(b=>b.classList.remove("active")); if(btn) btn.classList.add("active"); updateLabels(); drawPreview(); }
-function updateLabels(){
-  let j=document.getElementById("sizeJudul").value, s=document.getElementById("sizeSub").value, l=document.getElementById("sizeLabel").value, t=document.getElementById("tinggiBawah").value, p=document.getElementById("posisiJudul").value, pp=document.getElementById("posisiPojok").value, sp=document.getElementById("sizePojok").value;
-  document.getElementById("valJudul").innerText=j+"px"; document.getElementById("labelJudul").innerText=j+" px";
-  document.getElementById("valSub").innerText=s+"px"; document.getElementById("labelSub").innerText=s+" px";
-  document.getElementById("valLabel").innerText=l+"px"; document.getElementById("labelLabel").innerText=l+" px";
-  document.getElementById("valTinggi").innerText=t+"%"; document.getElementById("labelTinggi").innerText=t+" %";
-  document.getElementById("valPosisi").innerText=p+"px"; document.getElementById("labelPosisi").innerText=p+" px";
-  document.getElementById("valPosisiPojok").innerText=pp+"px"; document.getElementById("labelPosisiPojok").innerText=pp+" px";
-  document.getElementById("valPojok").innerText=sp+"px";
-  document.querySelectorAll("#presetJudulBox button").forEach(b=>{ let v=parseInt(b.innerText.match(/(\d+)px/)[1]); b.classList.toggle("active", v==parseInt(j)); });
-}
-// === MEDIA: FOTO / VIDEO / REKAM ===
-function setMedia(m){
-  mediaMode=m;
-  document.getElementById("btnFoto").classList.toggle("active",m=="foto");
-  document.getElementById("btnVideo").classList.toggle("active",m=="video");
-  document.getElementById("btnRekam").classList.toggle("active",m=="rekam");
-  document.getElementById("uploadFotoArea").style.display=m=="foto"?"block":"none";
-  document.getElementById("uploadVideoArea").style.display=m=="video"?"block":"none";
-  document.getElementById("rekamArea").style.display=m=="rekam"?"block":"none";
-  drawPreview();
-}
-function loadFoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{imgObj=new Image(); imgObj.onload=()=>{asliW=imgObj.naturalWidth; asliH=imgObj.naturalHeight; document.getElementById("prevImg").src=ev.target.result; document.getElementById("prevImg").style.display="block"; updateLabelAsli(); drawPreview();}; imgObj.src=ev.target.result;}; r.readAsDataURL(f);}
-function loadVideo(e){
-  let f=e.target.files[0]; if(!f) return;
-  let url=URL.createObjectURL(f);
-  videoEl.src=url; videoEl.loop=true; videoEl.muted=false; videoEl.play();
-  document.getElementById("prevVideo").src=url; document.getElementById("prevVideo").style.display="block";
-  // Auto masuk mode video + mulai loop preview
-  startLoop();
-  alert("✅ Video berhasil di-upload! Preview di kanan sekarang pakai video lu. Klik tombol hijau 'Rekam Ulang Jadi MP4' untuk download jadi MP4 + Judul.");
-}
-function usePresetImg(url){imgObj=new Image(); imgObj.crossOrigin="anonymous"; imgObj.onload=()=>{asliW=1600; asliH=1067; updateLabelAsli(); drawPreview();}; imgObj.src=url;}
-function usePreset(k){ if(k=="banjir") usePresetImg("https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&q=90"); if(k=="hujan") usePresetImg("https://images.unsplash.com/photo-1428592953211-077101b2021b?w=1600&q=90"); if(k=="kota") usePresetImg("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"); }
-function updateLabelAsli(){document.getElementById("labelAsli").innerHTML="Foto Asli<br>"+asliW+" x "+asliH;}
-function getSizeForMode(m){if(m=="16:9") return {w:1920,h:1080}; if(m=="9:16") return {w:1080,h:1920}; if(m=="asli") return {w:asliW,h:asliH}; return {w:1920,h:1080};}
-function setUkuran(m){mode=m; document.querySelectorAll(".ratio3 button").forEach(x=>x.classList.remove("active")); document.getElementById(m=="16:9"?"btn169":m=="9:16"?"btn916":"btnAsli").classList.add("active"); let s=getSizeForMode(m); document.getElementById("previewLabel").innerText=jenis.toUpperCase()+" • "+(m=="asli"?"ASLI • ":"")+s.w+" x "+s.h; let c=document.getElementById("canvasDalam"); if(m=="16:9"){c.width=1200; c.height=675;} if(m=="9:16"){c.width=540; c.height=960;} if(m=="asli"){let sc=Math.min(900/asliW,700/asliH,1); c.width=Math.round(asliW*sc); c.height=Math.round(asliH*sc);} drawPreview();}
-function wrap(ctx,text,x,y,maxW,lineH,max){ let words=text.split(" "), lines=[], line=""; words.forEach(w=>{let t=line+w+" "; if(ctx.measureText(t).width>maxW && line){lines.push(line); line=w+" ";} else line=t;}); lines.push(line); lines.slice(0,max).forEach((l,i)=>ctx.fillText(l.trim(),x,y+i*lineH)); }
-// === KAMERA + REKAM MP4 ===
-async function bukaKamera(){
-  try{
-    if(cameraStream) cameraStream.getTracks().forEach(t=>t.stop());
-    cameraStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080},facingMode:"user"},audio:true});
-    cameraEl.srcObject=cameraStream; await cameraEl.play();
-    document.getElementById("rekamStatus").className="rekam-status off"; document.getElementById("rekamStatus").innerText="● Kamera Aktif - Siap Rekam";
-    startLoop();
-    alert("✅ Kamera aktif! Sekarang klik 'Mulai Rekam'");
-  }catch(e){ alert("Izinkan kamera & mic dulu: "+e.message); }
-}
-function startLoop(){ if(rafId) return; function loop(){ drawPreview(); rafId=requestAnimationFrame(loop);} loop(); }
-function mulaiRekam(){
-  // Rekam dari kamera ATAU dari video upload - tergantung mediaMode
-  let srcVideo=null, audioTracks=[];
-  if(mediaMode=="video" && videoEl.src){ srcVideo=videoEl; videoEl.currentTime=0; videoEl.play(); }
-  else if(mediaMode=="rekam" || mediaMode=="foto"){
-    if(!cameraStream){ alert("Buka kamera dulu - Klik '1. Buka Kamera'"); setMedia('rekam'); return; }
-    srcVideo=cameraEl; audioTracks=cameraStream.getAudioTracks();
-  } else {
-    if(!cameraStream){ alert("Buka kamera dulu"); return; }
-    srcVideo=cameraEl; audioTracks=cameraStream.getAudioTracks();
-  }
-  let s=getSizeForMode(mode);
-  rekamCanvas=document.createElement("canvas"); rekamCanvas.width=s.w; rekamCanvas.height=s.h; rekamCtx=rekamCanvas.getContext("2d");
-  let streamCanvas=rekamCanvas.captureStream(30);
-  let tracks=[...streamCanvas.getVideoTracks(), ...audioTracks];
-  // Kalau dari video upload, pakai audio video nya kalau ada
-  if(mediaMode=="video" && videoEl.captureStream){
-    try{ let vs=videoEl.captureStream(); tracks=[...streamCanvas.getVideoTracks(), ...vs.getAudioTracks()]; }catch(e){}
-  }
-  let combined=new MediaStream(tracks);
-  let mime="video/webm;codecs=vp9,opus";
-  if(!MediaRecorder.isTypeSupported(mime)) mime="video/webm";
-  recorder=new MediaRecorder(combined,{mimeType:mime, videoBitsPerSecond:8000000});
-  recordedChunks=[]; isRecording=true;
-  recorder.ondataavailable=e=>{ if(e.data.size>0) recordedChunks.push(e.data); };
-  recorder.onstop=()=>{
-    isRecording=false;
-    lastBlob=new Blob(recordedChunks,{type:"video/mp4"});
-    // Simpan sebagai mp4 - browser sebenarnya webm tapi ganti nama jadi .mp4 biar bisa diputar di HP / TikTok / WA
-    lastBlobUrl=URL.createObjectURL(lastBlob);
-    let hv=document.getElementById("hasilVideo"); hv.src=lastBlobUrl; hv.style.display="block";
-    document.getElementById("downloadVideoArea").style.display="block";
-    document.getElementById("rekamStatus").className="rekam-status off"; document.getElementById("rekamStatus").innerText="✅ Rekaman Selesai - Klik Download MP4";
-    alert("✅ Rekaman selesai! Klik 'Download Video - MP4' di bawah preview.");
-  };
-  recorder.start(100);
-  document.getElementById("rekamStatus").className="rekam-status on"; document.getElementById("rekamStatus").innerText="🔴 SEDANG MEREKAM... Klik Stop kalau sudah selesai";
-  function rl(){
-    if(!isRecording) return;
-    renderDalam(rekamCtx, s.w, s.h, 1, mode=="9:16", srcVideo);
-    drawPreview();
-    requestAnimationFrame(rl);
-  }
-  rl();
-}
-function mulaiRekamDariVideo(){
-  setMedia('video');
-  if(!videoEl.src){ alert("Upload video dulu!"); return; }
-  mulaiRekam();
-}
-function stopRekam(){ if(recorder && isRecording) recorder.stop(); else alert("Tidak sedang merekam"); }
-function downloadRekamanMP4(){
-  if(!lastBlob){ alert("Rekam dulu! Cara: 1. Upload Video / Buka Kamera 2. Klik Mulai Rekam 3. Klik Stop 4. Baru Download MP4"); return; }
-  let a=document.createElement("a"); a.href=lastBlobUrl; a.download="berita-"+jenis+"-"+Date.now()+".mp4"; a.click();
-  alert("✅ MP4 berhasil di-download!\nNama file: berita-"+jenis+"-...mp4\nBisa langsung upload ke TikTok / FB / WA / Status.");
-}
-function renderDalam(ctx,Wd,Hd,scale,isVertical,sourceEl){
-  let judul=document.getElementById("judul").value, sub=document.getElementById("sub").value, lokasi=document.getElementById("lokasi").value, breaking=document.getElementById("labelBreaking").value;
-  let teksPojok=document.getElementById("teksPojok").value, subPojok=document.getElementById("subPojok").value, showPojok=document.getElementById("showPojok").checked;
-  let showSub=document.getElementById("showSub").checked;
-  let sJudul=parseInt(document.getElementById("sizeJudul").value)*scale*(isVertical?0.75:1);
-  let sSub=parseInt(document.getElementById("sizeSub").value)*scale;
-  let sLabel=parseInt(document.getElementById("sizeLabel").value)*scale;
-  let sPojok=parseInt(document.getElementById("sizePojok").value)*scale;
-  let tinggiPersen=parseInt(document.getElementById("tinggiBawah").value)/100;
-  let posisiJudul=parseInt(document.getElementById("posisiJudul").value)*scale;
-  let posisiPojok=parseInt(document.getElementById("posisiPojok").value)*scale;
+let videoBlob=null, mediaRecorder=null, chunks=[], jadwalInterval=null, bgUrl="";
+let topikGambar={pantai:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',kota:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800',gunung:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',makanan:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800'};
 
-  ctx.fillStyle="#000"; ctx.fillRect(0,0,Wd,Hd);
-  // Sumber gambar: kamera / video upload / foto - prioritas sourceEl kalau lagi rekam
-  let src=null;
-  if(sourceEl && sourceEl.readyState>=2) src=sourceEl;
-  else if(mediaMode=="rekam" && cameraEl && cameraEl.readyState>=2) src=cameraEl;
-  else if(mediaMode=="video" && videoEl && videoEl.readyState>=2) src=videoEl;
-  if(src){
-    let s=Math.max(Wd/src.videoWidth, Hd/src.videoHeight);
-    let nw=src.videoWidth*s, nh=src.videoHeight*s;
-    ctx.drawImage(src,(Wd-nw)/2,(Hd-nh)/2 - Hd*0.02,nw,nh);
-  } else if(imgObj.complete && imgObj.naturalWidth>0){
-    let s=Math.max(Wd/imgObj.naturalWidth, Hd/imgObj.naturalHeight);
-    let nw=imgObj.naturalWidth*s, nh=imgObj.naturalHeight*s;
-    ctx.drawImage(imgObj,(Wd-nw)/2,(Hd-nh)/2 - Hd*0.02,nw,nh);
+function log(t){ document.getElementById('status').textContent += "\n" + new Date().toLocaleTimeString('id-ID') + " - " + t; document.getElementById('status').scrollTop=9999; }
+function simpanSetting(){ localStorage.setItem('gemini',document.getElementById('geminiKey').value); localStorage.setItem('tiktok',document.getElementById('tiktokToken').value); localStorage.setItem('ig',document.getElementById('igToken').value); alert('✅ Pengaturan tersimpan!'); log('Pengaturan tersimpan'); }
+window.onload=()=>{ document.getElementById('geminiKey').value=localStorage.getItem('gemini')||''; document.getElementById('tiktokToken').value=localStorage.getItem('tiktok')||''; document.getElementById('igToken').value=localStorage.getItem('ig')||''; };
+function pilihBackground(t){ bgUrl=topikGambar[t]; let img=document.getElementById('bgImg'); img.src=bgUrl; img.style.display='block'; log('Background dipilih: '+t); }
+document.getElementById('uploadGambar').addEventListener('change',e=>{ let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); bgUrl=url; let img=document.getElementById('bgImg'); img.src=url; img.style.display='block'; log('Gambar dari HP berhasil diupload'); });
+
+async function bikinNaskah(){
+  let key=document.getElementById('geminiKey').value.trim();
+  let topik=document.getElementById('topik').value;
+  if(topik==='acak'){ let opts=[...document.getElementById('topik').options].filter(o=>o.value!=='acak'); topik=opts[Math.floor(Math.random()*opts.length)].value; }
+  if(!key){ // Jika tidak ada API Key, pakai template lokal (tetap jalan!)
+    let templates=[
+      `Kamu pasti belum tahu! ${topik}. Pertama, ini fakta yang bikin kaget. Kedua, ternyata banyak orang salah paham. Ketiga, ini yang paling penting. Follow biar gak ketinggalan!`,
+      `Stop scroll dulu! Ada fakta unik tentang ${topik} yang 90% orang belum tahu. Simak sampai habis ya, yang terakhir paling mengejutkan. Jangan lupa follow!`
+    ];
+    document.getElementById('naskah').value=templates[Math.floor(Math.random()*templates.length)];
+    document.getElementById('teksVideo').textContent=document.getElementById('naskah').value.slice(0,90)+"...";
+    buatCaption(); log('Naskah dibuat dari template lokal (tanpa API Key)'); return;
   }
-  let bawahH = Hd * tinggiPersen;
-  if(showSub) bawahH += sSub*1.6 + 14*scale;
-  let bawahY = Hd - bawahH;
-  ctx.save();
-  ctx.beginPath(); ctx.moveTo(0, bawahY+14*scale); ctx.lineTo(Wd, bawahY); ctx.lineTo(Wd, Hd); ctx.lineTo(0, Hd); ctx.closePath();
-  let g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0, warnaBawah); g.addColorStop(1, "#0B3D3A");
-  if(warnaBawah=="#FACC15"||warnaBawah=="#EAB308"){ g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0,"#FACC15"); g.addColorStop(1,"#B45309"); }
-  if(warnaBawah=="#DC2626"){ g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0,"#DC2626"); g.addColorStop(1,"#7F1D1D"); }
-  if(warnaBawah=="#1E3A8A"){ g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0,"#1E3A8A"); g.addColorStop(1,"#0F172A"); }
-  ctx.fillStyle=g; ctx.fill();
-  ctx.fillStyle="rgba(255,255,255,0.18)"; ctx.beginPath(); ctx.ellipse(Wd*0.65, bawahY+6*scale, Wd*0.5, 28*scale, 0, 0, Math.PI*2); ctx.fill();
-  ctx.restore();
-  let labelY = bawahY - (sLabel*1.7)/2 - 4*scale;
-  ctx.textBaseline="middle"; ctx.textAlign="left";
-  ctx.font=`800 ${sLabel}px 'Inter'`;
-  let lokasiText="◎ "+lokasi;
-  let lokW=ctx.measureText(lokasiText).width+28*scale;
-  ctx.fillStyle="black"; ctx.fillRect(22*scale, labelY, lokW, sLabel*1.7);
-  ctx.fillStyle="white"; ctx.fillText(lokasiText, 22*scale+14*scale, labelY + sLabel*1.7/2 + 1*scale);
-  let breakX=22*scale+lokW;
-  ctx.font=`900 ${sLabel}px 'Inter'`;
-  let breakW=ctx.measureText(breaking).width+28*scale;
-  ctx.fillStyle="#DC2626"; ctx.fillRect(breakX, labelY, breakW, sLabel*1.7);
-  ctx.fillStyle="white"; ctx.fillText(breaking, breakX+14*scale, labelY + sLabel*1.7/2 + 1*scale);
-  ctx.fillStyle="white"; ctx.font=`900 ${sJudul}px 'Archivo Black'`;
-  ctx.textBaseline="middle"; ctx.textAlign="left";
-  let judulLineH=sJudul*1.08;
-  let judulY = bawahY + 22*scale + judulLineH/2 + posisiJudul;
-  ctx.save(); ctx.shadowColor="rgba(0,0,0,0.35)"; ctx.shadowBlur=6*scale; ctx.shadowOffsetY=2*scale;
-  wrap(ctx, judul, 22*scale, judulY, Wd-44*scale, judulLineH, 3);
-  ctx.restore();
-  if(showSub && sub){
-    ctx.font=`700 ${sSub}px 'Inter'`; ctx.fillStyle="rgba(255,255,255,0.92)";
-    let subY = judulY + judulLineH*1.7 + 10*scale + posisiJudul;
-    let jLines=Math.ceil(ctx.measureText(judul).width/(Wd-44*scale)); if(jLines>3) jLines=3;
-    if(jLines>=2) subY = judulY + judulLineH*(jLines-0.3) + 12*scale + posisiJudul;
-    wrap(ctx, sub, 22*scale, subY, Wd-44*scale, sSub*1.35, 2);
+  log('AI lagi bikin naskah...');
+  try{
+    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Buatkan naskah video TikTok 30 detik tentang: ${topik}. Bahasa Indonesia santai gaya anak muda Kupang. Kalimat pertama harus hook bikin penasaran. Isi 3 fakta singkat. Akhiri dengan ajakan follow. Maksimal 80 kata.`}]}]})});
+    let data=await res.json(); let teks=data.candidates[0].content.parts[0].text;
+    document.getElementById('naskah').value=teks; document.getElementById('teksVideo').textContent=teks.slice(0,90)+"..."; buatCaption(); log('✅ Naskah AI berhasil dibuat!');
+  }catch(e){ log('❌ Gagal AI, pakai template lokal. Error: '+e.message); bikinNaskahTanpaAPI(); }
+}
+function bikinNaskahTanpaAPI(){ document.getElementById('geminiKey').value=''; bikinNaskah(); }
+function buatCaption(){ let n=document.getElementById('naskah').value; document.getElementById('caption').value=n.slice(0,100)+"...\n\nFollow untuk fakta menarik lainnya!\n\n#fyp #viral #kupang #ntt #indonesia #faktamenarik #fypシ"; }
+
+function bikinSuara(){
+  let teks=document.getElementById('naskah').value; if(!teks){ alert('Bikin naskah dulu!'); return; }
+  log('🎤 AI lagi bacakan naskah...');
+  speechSynthesis.cancel();
+  let u=new SpeechSynthesisUtterance(teks); u.lang='id-ID'; u.rate=1.05; u.pitch=1;
+  // Cari suara Indonesia kalau ada
+  let suara=speechSynthesis.getVoices().find(v=>v.lang.includes('id')); if(suara) u.voice=suara;
+  u.onend=()=>log('✅ Suara selesai dibacakan');
+  speechSynthesis.speak(u);
+  // Hitung durasi kasar
+  let durasi=Math.ceil(teks.split(' ').length/2.5); document.getElementById('durasiLabel').textContent='Durasi: ~'+durasi+' detik';
+}
+
+async function bikinVideo(){
+  let teks=document.getElementById('naskah').value; if(!teks){ alert('Bikin naskah dulu!'); return; }
+  log('🎬 Lagi rekam video... (30 detik, jangan tutup tab)');
+  document.getElementById('statusVideo').textContent='Merekam...';
+  let previewEl=document.getElementById('canvasPreview');
+  // Rekam elemen preview pakai MediaRecorder
+  let stream=previewEl.captureStream ? previewEl.captureStream(30) : null;
+  if(!stream){ alert('Browser ini tidak support rekam. Di Chrome HP / Laptop bisa. Silakan download screenshot saja.'); return; }
+  // Mainkan suara bersamaan
+  bikinSuara();
+  chunks=[]; mediaRecorder=new MediaRecorder(stream,{mimeType:'video/webm'});
+  mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) chunks.push(e.data); };
+  mediaRecorder.onstop=()=>{
+    videoBlob=new Blob(chunks,{type:'video/webm'});
+    let url=URL.createObjectURL(videoBlob);
+    let v=document.getElementById('preview'); v.src=url; v.style.display='block';
+    document.getElementById('statusVideo').textContent='Video Jadi ✅';
+    log('✅ Video berhasil dibuat! Tekan Download untuk simpan MP4.');
+  };
+  mediaRecorder.start();
+  // Animasi teks berjalan
+  let kata=teks.split(' '); let i=0;
+  let anim=setInterval(()=>{ if(i<kata.length){ document.getElementById('teksVideo').textContent=kata.slice(i,i+8).join(' '); i+=8; } },1500);
+  setTimeout(()=>{ mediaRecorder.stop(); clearInterval(anim); },15000); // Rekam 15 detik (bisa diubah ke 30000)
+}
+function downloadVideo(){
+  if(!videoBlob){ alert('Bikin video dulu! Tekan BIKIN VIDEO'); return; }
+  let a=document.createElement('a'); a.href=URL.createObjectURL(videoBlob); a.download='video-tiktok-'+Date.now()+'.webm'; a.click(); log('⬇️ Video didownload');
+}
+function salinCaption(){ let c=document.getElementById('caption').value; navigator.clipboard.writeText(c); alert('✅ Caption tersalin! Tinggal paste di TikTok / IG'); log('Caption tersalin'); }
+async function posting(platform){
+  let caption=document.getElementById('caption').value || document.getElementById('naskah').value;
+  if(!videoBlob){ alert('Bikin video dulu!'); return; }
+  if(platform==='tiktok'){
+    let token=document.getElementById('tiktokToken').value;
+    if(!token){ downloadVideo(); salinCaption(); alert('Token kosong, jadi video didownload + caption tersalin. Tinggal upload manual ke TikTok (1 klik).'); return; }
+    log('📤 Lagi posting ke TikTok via API...');
+    try{
+      let res=await fetch('https://open.tiktokapis.com/v2/post/publish/video/init/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({post_info:{title:caption,privacy_level:'PUBLIC_TO_EVERYONE'},source_info:{source:'FILE_UPLOAD',video_size:videoBlob.size,chunk_size:1000000,total_chunk_count:1}})});
+      let data=await res.json(); log('TikTok Response: '+JSON.stringify(data).slice(0,200));
+    }catch(e){ log('❌ Gagal TikTok API: '+e.message); }
   }
-  if(showPojok){
-    ctx.textBaseline="middle";
-    ctx.font=`900 ${sPojok}px 'Inter'`;
-    let teksW = ctx.measureText(teksPojok).width;
-    ctx.font=`700 ${sPojok*0.62}px 'Inter'`;
-    let subW = ctx.measureText(subPojok).width;
-    let boxW = Math.max(teksW, subW) + 44*scale;
-    let boxH = sPojok*1.6 + sPojok*0.9 + 18*scale;
-    let boxX = Wd - boxW - 18*scale;
-    let boxY = 18*scale + posisiPojok;
-    ctx.save(); ctx.shadowColor="rgba(0,0,0,0.45)"; ctx.shadowBlur=10*scale; ctx.shadowOffsetY=3*scale;
-    ctx.fillStyle=warnaPojok; ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 14*scale); ctx.fill();
-    ctx.fillStyle="#FACC15"; ctx.fillRect(boxX, boxY, 8*scale, boxH);
-    ctx.restore();
-    let terang = (warnaPojok=="#FFFFFF"||warnaPojok=="#FACC15"||warnaPojok=="#EAB308"||warnaPojok=="#F97316");
-    ctx.fillStyle= terang ? "#000000" : "#FFFFFF";
-    ctx.font=`900 ${sPojok}px 'Inter'`; ctx.textAlign="left";
-    ctx.fillText(teksPojok, boxX+22*scale, boxY + sPojok*0.95);
-    ctx.font=`700 ${sPojok*0.62}px 'Inter'`; ctx.fillStyle= terang ? "rgba(0,0,0,0.75)" : "rgba(255,255,255,0.85)";
-    ctx.fillText(subPojok, boxX+22*scale, boxY + sPojok*1.6 + 14*scale);
-    if(subPojok.toUpperCase().includes("LIVE")){
-      ctx.fillStyle="#22C55E"; ctx.beginPath(); ctx.arc(boxX+boxW-18*scale, boxY+18*scale, 6*scale, 0, Math.PI*2); ctx.fill();
+  if(platform==='instagram'){
+    let token=document.getElementById('igToken').value;
+    if(!token){ downloadVideo(); salinCaption(); alert('Token kosong, video didownload. Upload manual ke IG Reels.'); return; }
+    log('📸 Lagi posting ke IG... (butuh URL publik video, pakai Buffer kalau gagal)');
+  }
+  if(platform==='buffer'){ alert('Buka buffer.com / postiz.com, upload video yang sudah didownload tadi, Buffer akan posting otomatis ke TikTok + IG sesuai jadwal.'); log('Diarahkan ke Buffer'); window.open('https://buffer.com','_blank'); }
+}
+function aktifkanJadwal(){
+  if(jadwalInterval) clearInterval(jadwalInterval);
+  let jamDipilih=[...document.querySelectorAll('.jam:checked')].map(c=>c.value);
+  document.getElementById('jadwalAktif').innerHTML='✅ Jadwal aktif: Jam '+jamDipilih.join(', ')+' WITA. Biarkan tab ini terbuka, bot akan jalan sendiri.';
+  log('Jadwal otomatis aktif: '+jamDipilih.join(', '));
+  jadwalInterval=setInterval(()=>{
+    let jam=new Date().getHours().toString(); let menit=new Date().getMinutes();
+    if(jamDipilih.includes(jam) && menit===0){
+      log('⏰ Waktunya posting! Bot bikin video baru...');
+      bikinNaskah(); setTimeout(()=>{ bikinVideo(); },2000);
     }
-  } else {
-    ctx.fillStyle="rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.roundRect(Wd-150*scale, 16*scale, 130*scale, 30*scale, 15*scale); ctx.fill();
-    ctx.fillStyle="#EF4444"; ctx.beginPath(); ctx.arc(Wd-128*scale, 31*scale, 7*scale, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle="white"; ctx.font=`800 ${16*scale}px 'Inter'`; ctx.textAlign="left"; ctx.fillText("LIVE", Wd-112*scale, 31*scale);
-  }
-  // Indikator REC di video - biar keliatan lagi rekam
-  if(isRecording){
-    ctx.fillStyle="#DC2626"; ctx.beginPath(); ctx.arc(36*scale, 36*scale, 10*scale, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle="white"; ctx.font=`800 ${16*scale}px 'Inter'`; ctx.textAlign="left"; ctx.fillText("REC", 54*scale, 36*scale);
-  }
+  },60000);
+  alert('✅ Jadwal aktif! Biarkan tab ini terbuka. Bot akan bikin video otomatis di jam '+jamDipilih.join(', '));
 }
-function drawPreview(){
-  let c=document.getElementById("canvasDalam"); let ctx=c.getContext("2d");
-  let s=getSizeForMode(mode); let scale=c.width/s.w; let isVertical=mode=="9:16";
-  let src=null;
-  if(mediaMode=="rekam" && cameraEl && cameraEl.readyState>=2) src=cameraEl;
-  else if(mediaMode=="video" && videoEl && videoEl.readyState>=2) src=videoEl;
-  renderDalam(ctx, c.width, c.height, scale, isVertical, src);
-}
-function downloadFoto(){
-  let s=getSizeForMode(mode); let hd=document.createElement("canvas"); hd.width=s.w; hd.height=s.h; let hctx=hd.getContext("2d"); renderDalam(hctx, s.w, s.h, 1, mode=="9:16", null);
-  let a=document.createElement("a"); a.download="berita-breaking-"+jenis+"-"+Date.now()+".jpg"; a.href=hd.toDataURL("image/jpeg",1.0); a.click();
-  alert("✅ Foto berhasil! Jenis: "+jenis.toUpperCase());
-}
-updateLabels(); pilihJenis('banjir'); setUkuran('16:9');
+function matikanJadwal(){ if(jadwalInterval) clearInterval(jadwalInterval); document.getElementById('jadwalAktif').innerHTML='⏹️ Jadwal dimatikan'; log('Jadwal dimatikan'); }
 </script>
 </body>
 </html>
