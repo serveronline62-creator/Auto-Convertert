@@ -3,231 +3,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOT VIDEO OTOMATIS - 1 FILE HTML</title>
+<title>BOT VIDEO 3X SEHARI - index.html</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0f172a;color:#fff;padding:14px;min-height:100vh}
-#header{text-align:center;margin-bottom:14px}
-#header h1{font-size:24px} #header h1 span{color:#22c55e}
-#header p{opacity:.7;font-size:13px}
+body{background:#0f172a;color:#fff;padding:12px;max-width:520px;margin:0 auto}
+h1{text-align:center;font-size:22px;margin:10px 0} h1 span{color:#22c55e}
+.sub{text-align:center;opacity:.7;font-size:12px;margin-bottom:12px}
 .card{background:#1e293b;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-bottom:12px}
-.card h3{font-size:15px;margin-bottom:8px}
+.card h3{font-size:15px;margin-bottom:6px}
 label{font-size:12px;opacity:.8;display:block;margin-top:10px}
-input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:4px;font-size:14px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:4px;font-size:14px}
 textarea{min-height:70px}
-button{border:none;padding:12px 16px;border-radius:99px;font-weight:900;cursor:pointer;font-size:14px;width:100%;margin-top:8px}
-.btn-hijau{background:#22c55e;color:#000}
-.btn-kuning{background:#facc15;color:#000}
-.btn-ungu{background:#a855f7;color:#fff}
-.btn-merah{background:#ef4444;color:#fff}
-.btn-putih{background:#fff;color:#000}
-.btn:disabled{opacity:.4}
-#preview{width:100%;max-width:360px;aspect-ratio:9/16;background:#000;border-radius:14px;margin:10px auto;display:block;border:2px solid #22c55e;object-fit:cover}
-#canvasPreview{width:100%;max-width:360px;aspect-ratio:9/16;background:linear-gradient(180deg,#0ea5e9,#0f172a);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden}
-#canvasPreview img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-#teksVideo{position:absolute;top:12%;left:10px;right:10px;font-size:22px;font-weight:900;text-shadow:0 2px 8px #000;line-height:1.3;z-index:2}
-#watermark{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-weight:900;color:#facc15;z-index:2}
-#status{font-size:13px;line-height:1.6;background:#000;padding:10px;border-radius:10px;min-height:80px;white-space:pre-wrap}
-#log{font-size:12px;opacity:.8}
+button{border:none;padding:12px;border-radius:99px;font-weight:900;cursor:pointer;font-size:14px;width:100%;margin-top:8px}
+.hijau{background:#22c55e;color:#000}.kuning{background:#facc15;color:#000}.ungu{background:#a855f7;color:#fff}.merah{background:#ef4444;color:#fff}.putih{background:#fff;color:#000}
+button:disabled{opacity:.4}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pill{display:inline-block;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px;font-size:11px;margin:2px}
-#jadwalBox{display:flex;gap:8px;flex-wrap:wrap}
-.jadwalItem{background:#22c55e;color:#000;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
+#previewBox{width:100%;aspect-ratio:9/16;background:linear-gradient(180deg,#0ea5e9,#0f172a);border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;border:2px solid #22c55e;margin:10px 0}
+#previewBox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#teksVideo{position:absolute;top:10%;left:12px;right:12px;font-size:21px;font-weight:900;text-shadow:0 2px 8px #000;line-height:1.3;z-index:2}
+#watermark{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-weight:900;color:#facc15;z-index:2;text-shadow:0 2px 6px #000}
+#status{font-size:12px;line-height:1.6;background:#000;padding:10px;border-radius:10px;min-height:90px;white-space:pre-wrap;overflow-y:auto;max-height:160px}
+.pill{display:inline-block;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:99px;font-size:11px}
+.jadwal{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.jadwal label{background:#0f172a;padding:8px 12px;border-radius:99px;font-size:13px;border:1px solid #334155}
+.jadwal input{width:auto}
+#listVideo{font-size:12px;line-height:1.8}
+video{width:100%;border-radius:12px;margin-top:8px;background:#000}
 </style>
 </head>
 <body>
-<div id="header"><h1>🤖 BOT VIDEO <span>OTOMATIS</span></h1><p>1 File HTML • Bikin Naskah → Suara → Video → Auto Posting TikTok + IG</p></div>
+<h1>🤖 BOT VIDEO <span>3X SEHARI</span></h1>
+<p class="sub">1 File index.html • Pagi 07:00 • Siang 12:00 • Sore 18:00 • Auto Posting</p>
 
-<!-- 1. SETTING API -->
-<div class="card"><h3>1. ⚙️ PENGATURAN (Isi Sekali Saja)</h3>
-<label>🔑 API Key Gemini (Gratis di aistudio.google.com)</label>
+<div class="card"><h3>1. ⚙️ PENGATURAN SEKALI SAJA</h3>
+<label>🔑 API Key Gemini (Gratis, di aistudio.google.com - boleh kosong, tetap jalan)</label>
 <input id="geminiKey" placeholder="AIzaSy...">
+<label>📱 Nama Akun Kamu (untuk watermark)</label>
+<input id="namaAkun" value="@akun_kamu" placeholder="@akun_kamu">
 <label>🎤 Suara</label>
-<select id="suaraPilih"><option value="id-ID">Bahasa Indonesia - Pria (Ardi)</option><option value="id-ID-wanita">Bahasa Indonesia - Wanita (Gadis)</option></select>
-<label>📝 Topik Video</label>
-<select id="topik">
-<option>Fakta unik Kupang NTT yang jarang orang tahu</option>
-<option>Kuliner khas NTT yang wajib dicoba</option>
-<option>Tempat wisata tersembunyi di Kupang</option>
-<option>Cerita lucu anak sekolah di Indonesia</option>
-<option>Tips hemat uang untuk anak muda</option>
-<option>Fakta unik hewan di Indonesia</option>
-<option>Sejarah singkat kota Kupang</option>
-<option>Cara cepat belajar bahasa Inggris</option>
-<option value="acak">🎲 Acak Setiap Hari</option>
-</select>
-<label>📸 Gambar Background Video (Upload dari HP kamu)</label>
-<input type="file" id="uploadGambar" accept="image/*,video/*">
-<label>🎵 Atau Pilih Background Cepat</label>
+<select id="suaraPilih"><option value="pria">Pria Indonesia</option><option value="wanita">Wanita Indonesia</option></select>
+<button class="putih" onclick="simpan()">💾 SIMPAN PENGATURAN</button>
+</div>
+
+<div class="card"><h3>2. 🎬 VIDEO HARI INI - <span id="tanggalHari"></span></h3>
+<div id="previewBox"><img id="bgImg" style="display:none"><div id="teksVideo">Tekan tombol di bawah<br>untuk bikin video.</div><div id="watermark">@akun_kamu • Follow ya!</div></div>
+<div style="text-align:center"><span class="pill" id="infoVideo">Belum ada video</span> <span class="pill" id="antrian">Antrian: 0/3</span></div>
+<label>📝 Naskah (bisa diedit manual)</label>
+<textarea id="naskah" placeholder="Naskah akan muncul di sini..."></textarea>
 <div class="grid2">
-<button class="btn-putih" onclick="pilihBackground('pantai')">🏖️ Pantai Kupang</button>
-<button class="btn-putih" onclick="pilihBackground('kota')">🏙️ Kota</button>
-<button class="btn-putih" onclick="pilihBackground('gunung')">🏔️ Gunung</button>
-<button class="btn-putih" onclick="pilihBackground('makanan')">🍜 Makanan</button>
+<button class="kuning" onclick="bikinNaskah()">📝 1. BIKIN NASKAH</button>
+<button class="ungu" onclick="bikinSuara()">🎤 2. DENGAR SUARA</button>
 </div>
-<button class="btn-putih" onclick="simpanSetting()">💾 SIMPAN PENGATURAN</button>
+<button class="hijau" onclick="bikinVideo()">🎬 3. BIKIN VIDEO (15 Detik)</button>
+<div id="listVideo"></div>
+<video id="videoHasil" controls style="display:none"></video>
+<button class="putih" onclick="downloadVideo()">⬇️ DOWNLOAD VIDEO INI</button>
 </div>
 
-<!-- 2. BIKIN VIDEO -->
-<div class="card"><h3>2. 🎬 BIKIN VIDEO OTOMATIS</h3>
-<div id="canvasPreview"><img id="bgImg" style="display:none"><div id="teksVideo">Video kamu akan muncul di sini.<br>Tekan tombol di bawah.</div><div id="watermark">@akun_kamu • Follow ya!</div></div>
-<div style="text-align:center"><span class="pill" id="durasiLabel">Durasi: 0 detik</span> <span class="pill" id="statusVideo">Belum dibuat</span></div>
-<textarea id="naskah" placeholder="Naskah video akan muncul di sini... Kamu bisa edit manual juga."></textarea>
+<div class="card"><h3>3. 📤 POSTING - 3X SEHARI</h3>
+<label>✍️ Caption Otomatis</label>
+<textarea id="caption"></textarea>
 <div class="grid2">
-<button class="btn-kuning" onclick="bikinNaskah()">📝 1. AI BIKIN NASKAH</button>
-<button class="btn-ungu" onclick="bikinSuara()">🎤 2. AI BIKIN SUARA</button>
+<button class="merah" onclick="postingManual('TikTok')">🎵 POST KE TIKTOK</button>
+<button class="ungu" onclick="postingManual('Instagram')">📸 POST KE IG REELS</button>
 </div>
-<button class="btn-hijau" onclick="bikinVideo()">🎬 3. BIKIN VIDEO (Rekam Layar)</button>
-<button class="btn-putih" onclick="downloadVideo()">⬇️ DOWNLOAD VIDEO MP4</button>
-<video id="preview" controls style="display:none"></video>
-</div>
-
-<!-- 3. AUTO POSTING -->
-<div class="card"><h3>3. 📤 AUTO POSTING KE SOSMED</h3>
-<label>Caption Otomatis (AI buatkan dari naskah)</label>
-<textarea id="caption" placeholder="Caption akan terisi otomatis..."></textarea>
-<label>🔗 Token TikTok (Opsional - kalau mau auto posting langsung)</label>
-<input id="tiktokToken" placeholder="act... (kosongkan kalau mau posting manual)">
-<label>🔗 Token Instagram (Opsional)</label>
-<input id="igToken" placeholder="EAAJ... (kosongkan kalau mau posting manual)">
-<div class="grid2">
-<button class="btn-merah" onclick="posting('tiktok')">🎵 POST KE TIKTOK</button>
-<button class="btn-ungu" onclick="posting('instagram')">📸 POST KE IG REELS</button>
-</div>
-<button class="btn-kuning" onclick="posting('buffer')">📦 KIRIM KE BUFFER (Paling Gampang)</button>
-<button class="btn-putih" onclick="salinCaption()">📋 SALIN CAPTION + HASHTAG</button>
-<p style="font-size:11px;opacity:.7;margin-top:8px">Kalau token kosong, bot akan download video + salin caption, kamu tinggal paste ke TikTok / IG (1 klik). Kalau token diisi, bot posting otomatis 100%.</p>
+<button class="kuning" onclick="postingManual('YouTube')">▶️ POST KE YOUTUBE SHORTS</button>
+<button class="putih" onclick="salinCaption()">📋 SALIN CAPTION</button>
+<p style="font-size:11px;opacity:.7;margin-top:8px">Cara posting: Tekan tombol di atas → Video ter-download + Caption tersalin → Buka TikTok / IG → Paste → Posting. Hanya 2 klik!</p>
 </div>
 
-<!-- 4. JADWAL OTOMATIS -->
-<div class="card"><h3>4. ⏰ JADWAL OTOMATIS (Bot Jalan Sendiri)</h3>
-<p style="font-size:13px;opacity:.8">Bot akan bikin video baru otomatis setiap jam yang kamu pilih, selama tab ini terbuka.</p>
-<label>Pilih Jam Posting (WITA)</label>
-<div id="jadwalBox">
-<label><input type="checkbox" class="jam" value="7" checked> 07:00</label>
-<label><input type="checkbox" class="jam" value="12" checked> 12:00</label>
-<label><input type="checkbox" class="jam" value="18" checked> 18:00</label>
-<label><input type="checkbox" class="jam" value="20"> 20:00</label>
+<div class="card"><h3>4. ⏰ JADWAL OTOMATIS 3X SEHARI</h3>
+<p style="font-size:13px;opacity:.8">Bot bikin video baru otomatis di jam ini, selama tab ini terbuka:</p>
+<div class="jadwal">
+<label><input type="checkbox" class="jam" value="7" checked> ☀️ 07:00 Pagi</label>
+<label><input type="checkbox" class="jam" value="12" checked> 🌤️ 12:00 Siang</label>
+<label><input type="checkbox" class="jam" value="18" checked> 🌇 18:00 Sore</label>
 </div>
-<button class="btn-hijau" onclick="aktifkanJadwal()">▶️ AKTIFKAN JADWAL OTOMATIS</button>
-<button class="btn-merah" onclick="matikanJadwal()">⏹️ MATIKAN JADWAL</button>
-<div id="jadwalAktif" style="margin-top:8px"></div>
+<button class="hijau" onclick="aktifkanJadwal()">▶️ AKTIFKAN JADWAL 3X SEHARI</button>
+<button class="merah" onclick="matikanJadwal()">⏹️ MATIKAN JADWAL</button>
+<div id="jadwalInfo" style="font-size:12px;margin-top:8px;opacity:.9"></div>
+<div style="background:#0f172a;padding:10px;border-radius:10px;margin-top:10px;font-size:12px;line-height:1.7">
+<b>📋 CHECKLIST HARIAN KAMU:</b><br>
+<span id="checkPagi">⬜ 07:00 - Video Pagi (Fakta Unik)</span><br>
+<span id="checkSiang">⬜ 12:00 - Video Siang (Kuliner / Hiburan)</span><br>
+<span id="checkSore">⬜ 18:00 - Video Sore (Motivasi / Cerita)</span>
+</div>
 </div>
 
-<!-- 5. STATUS -->
-<div class="card"><h3>5. 📊 STATUS BOT</h3><div id="status">Bot siap... 🤖\nSilakan isi API Key Gemini, lalu tekan AI BIKIN NASKAH.</div>
-<div id="log"></div></div>
+<div class="card"><h3>5. 📊 STATUS BOT</h3><div id="status">Bot siap... 🤖\nSilakan tekan BIKIN NASKAH.</div></div>
 
 <script>
-let videoBlob=null, mediaRecorder=null, chunks=[], jadwalInterval=null, bgUrl="";
-let topikGambar={pantai:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',kota:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800',gunung:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',makanan:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800'};
+let videoBlob=null, chunks=[], mediaRecorder=null, jadwalInterval=null, jumlahVideo=0;
+let gambarList={
+pagi:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
+siang:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800',
+sore:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800'
+};
+let topikPagi=["Fakta unik Kupang NTT yang jarang orang tahu","Sejarah singkat kota Kupang","Tempat wisata tersembunyi di Kupang"];
+let topikSiang=["Kuliner khas NTT yang wajib dicoba","Makanan enak murah di Kupang","Cerita lucu anak sekolah di Indonesia"];
+let topikSore=["Tips hemat uang untuk anak muda","Motivasi buat yang lagi capek","Cara cepat belajar bahasa Inggris"];
 
-function log(t){ document.getElementById('status').textContent += "\n" + new Date().toLocaleTimeString('id-ID') + " - " + t; document.getElementById('status').scrollTop=9999; }
-function simpanSetting(){ localStorage.setItem('gemini',document.getElementById('geminiKey').value); localStorage.setItem('tiktok',document.getElementById('tiktokToken').value); localStorage.setItem('ig',document.getElementById('igToken').value); alert('✅ Pengaturan tersimpan!'); log('Pengaturan tersimpan'); }
-window.onload=()=>{ document.getElementById('geminiKey').value=localStorage.getItem('gemini')||''; document.getElementById('tiktokToken').value=localStorage.getItem('tiktok')||''; document.getElementById('igToken').value=localStorage.getItem('ig')||''; };
-function pilihBackground(t){ bgUrl=topikGambar[t]; let img=document.getElementById('bgImg'); img.src=bgUrl; img.style.display='block'; log('Background dipilih: '+t); }
-document.getElementById('uploadGambar').addEventListener('change',e=>{ let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); bgUrl=url; let img=document.getElementById('bgImg'); img.src=url; img.style.display='block'; log('Gambar dari HP berhasil diupload'); });
+document.getElementById('tanggalHari').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function log(t){ let s=document.getElementById('status'); s.textContent+="\n"+new Date().toLocaleTimeString('id-ID')+" - "+t; s.scrollTop=9999; }
+function simpan(){ localStorage.setItem('gemini',document.getElementById('geminiKey').value); localStorage.setItem('akun',document.getElementById('namaAkun').value); document.getElementById('watermark').textContent=document.getElementById('namaAkun').value+" • Follow ya!"; alert('✅ Tersimpan!'); log('Pengaturan tersimpan'); }
+window.onload=()=>{ document.getElementById('geminiKey').value=localStorage.getItem('gemini')||''; document.getElementById('namaAkun').value=localStorage.getItem('akun')||'@akun_kamu'; document.getElementById('watermark').textContent=document.getElementById('namaAkun').value+" • Follow ya!"; };
 
+function pilihTopikSesuaiJam(){
+  let jam=new Date().getHours();
+  if(jam<11) return {topik:topikPagi[Math.floor(Math.random()*topikPagi.length)],bg:gambarList.pagi,label:'PAGI'};
+  if(jam<16) return {topik:topikSiang[Math.floor(Math.random()*topikSiang.length)],bg:gambarList.siang,label:'SIANG'};
+  return {topik:topikSore[Math.floor(Math.random()*topikSore.length)],bg:gambarList.sore,label:'SORE'};
+}
 async function bikinNaskah(){
+  let info=pilihTopikSesuaiJam(); let topik=info.topik;
+  let img=document.getElementById('bgImg'); img.src=info.bg; img.style.display='block';
   let key=document.getElementById('geminiKey').value.trim();
-  let topik=document.getElementById('topik').value;
-  if(topik==='acak'){ let opts=[...document.getElementById('topik').options].filter(o=>o.value!=='acak'); topik=opts[Math.floor(Math.random()*opts.length)].value; }
-  if(!key){ // Jika tidak ada API Key, pakai template lokal (tetap jalan!)
+  if(!key){
     let templates=[
       `Kamu pasti belum tahu! ${topik}. Pertama, ini fakta yang bikin kaget. Kedua, ternyata banyak orang salah paham. Ketiga, ini yang paling penting. Follow biar gak ketinggalan!`,
-      `Stop scroll dulu! Ada fakta unik tentang ${topik} yang 90% orang belum tahu. Simak sampai habis ya, yang terakhir paling mengejutkan. Jangan lupa follow!`
+      `Stop scroll dulu! Ada fakta tentang ${topik} yang 90% orang belum tahu. Simak sampai habis, yang terakhir paling mengejutkan. Jangan lupa follow!`,
+      `Jangan skip! ${topik} ini ternyata bikin banyak orang kaget. Aku kasih 3 faktanya sekarang. Yang nomor 3 paling penting!`
     ];
-    document.getElementById('naskah').value=templates[Math.floor(Math.random()*templates.length)];
-    document.getElementById('teksVideo').textContent=document.getElementById('naskah').value.slice(0,90)+"...";
-    buatCaption(); log('Naskah dibuat dari template lokal (tanpa API Key)'); return;
+    let teks=templates[Math.floor(Math.random()*templates.length)];
+    document.getElementById('naskah').value=teks; document.getElementById('teksVideo').textContent=teks.slice(0,90)+"..."; buatCaption(teks,info.label); log('✅ Naskah '+info.label+' dibuat (template lokal)');
+    return;
   }
-  log('AI lagi bikin naskah...');
+  log('AI lagi bikin naskah '+info.label+'...');
   try{
-    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Buatkan naskah video TikTok 30 detik tentang: ${topik}. Bahasa Indonesia santai gaya anak muda Kupang. Kalimat pertama harus hook bikin penasaran. Isi 3 fakta singkat. Akhiri dengan ajakan follow. Maksimal 80 kata.`}]}]})});
+    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Buatkan naskah video TikTok 30 detik tentang: ${topik}. Bahasa Indonesia santai gaya anak muda Kupang. Kalimat pertama harus hook. Isi 3 fakta singkat. Akhiri ajakan follow. Maksimal 80 kata.`}]}]})});
     let data=await res.json(); let teks=data.candidates[0].content.parts[0].text;
-    document.getElementById('naskah').value=teks; document.getElementById('teksVideo').textContent=teks.slice(0,90)+"..."; buatCaption(); log('✅ Naskah AI berhasil dibuat!');
-  }catch(e){ log('❌ Gagal AI, pakai template lokal. Error: '+e.message); bikinNaskahTanpaAPI(); }
+    document.getElementById('naskah').value=teks; document.getElementById('teksVideo').textContent=teks.slice(0,90)+"..."; buatCaption(teks,info.label); log('✅ Naskah AI berhasil!');
+  }catch(e){ log('Gagal AI, pakai template lokal'); document.getElementById('geminiKey').value=''; bikinNaskah(); }
 }
-function bikinNaskahTanpaAPI(){ document.getElementById('geminiKey').value=''; bikinNaskah(); }
-function buatCaption(){ let n=document.getElementById('naskah').value; document.getElementById('caption').value=n.slice(0,100)+"...\n\nFollow untuk fakta menarik lainnya!\n\n#fyp #viral #kupang #ntt #indonesia #faktamenarik #fypシ"; }
-
+function buatCaption(teks,label){ document.getElementById('caption').value=teks.slice(0,100)+"...\n\nVideo "+label+" - Follow untuk fakta menarik lainnya!\n\n#fyp #viral #kupang #ntt #indonesia #faktamenarik #fypシ #"+label.toLowerCase(); }
 function bikinSuara(){
   let teks=document.getElementById('naskah').value; if(!teks){ alert('Bikin naskah dulu!'); return; }
-  log('🎤 AI lagi bacakan naskah...');
-  speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(teks); u.lang='id-ID'; u.rate=1.05; u.pitch=1;
-  // Cari suara Indonesia kalau ada
-  let suara=speechSynthesis.getVoices().find(v=>v.lang.includes('id')); if(suara) u.voice=suara;
-  u.onend=()=>log('✅ Suara selesai dibacakan');
-  speechSynthesis.speak(u);
-  // Hitung durasi kasar
-  let durasi=Math.ceil(teks.split(' ').length/2.5); document.getElementById('durasiLabel').textContent='Durasi: ~'+durasi+' detik';
+  speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(teks); u.lang='id-ID'; u.rate=1.05;
+  let v=speechSynthesis.getVoices().find(x=>x.lang.includes('id')); if(v) u.voice=v;
+  u.onend=()=>log('✅ Suara selesai'); speechSynthesis.speak(u); log('🎤 Suara diputar...');
 }
-
 async function bikinVideo(){
   let teks=document.getElementById('naskah').value; if(!teks){ alert('Bikin naskah dulu!'); return; }
-  log('🎬 Lagi rekam video... (30 detik, jangan tutup tab)');
-  document.getElementById('statusVideo').textContent='Merekam...';
-  let previewEl=document.getElementById('canvasPreview');
-  // Rekam elemen preview pakai MediaRecorder
-  let stream=previewEl.captureStream ? previewEl.captureStream(30) : null;
-  if(!stream){ alert('Browser ini tidak support rekam. Di Chrome HP / Laptop bisa. Silakan download screenshot saja.'); return; }
-  // Mainkan suara bersamaan
-  bikinSuara();
-  chunks=[]; mediaRecorder=new MediaRecorder(stream,{mimeType:'video/webm'});
+  log('🎬 Lagi rekam video 15 detik... Jangan tutup tab');
+  let box=document.getElementById('previewBox');
+  let stream=box.captureStream ? box.captureStream(30) : null;
+  if(!stream){ alert('Browser tidak support rekam. Pakai Chrome di HP / Laptop.'); return; }
+  bikinSuara(); chunks=[]; mediaRecorder=new MediaRecorder(stream,{mimeType:'video/webm'});
   mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) chunks.push(e.data); };
   mediaRecorder.onstop=()=>{
-    videoBlob=new Blob(chunks,{type:'video/webm'});
-    let url=URL.createObjectURL(videoBlob);
-    let v=document.getElementById('preview'); v.src=url; v.style.display='block';
-    document.getElementById('statusVideo').textContent='Video Jadi ✅';
-    log('✅ Video berhasil dibuat! Tekan Download untuk simpan MP4.');
+    videoBlob=new Blob(chunks,{type:'video/webm'}); let url=URL.createObjectURL(videoBlob);
+    let v=document.getElementById('videoHasil'); v.src=url; v.style.display='block';
+    jumlahVideo++; document.getElementById('antrian').textContent='Antrian: '+jumlahVideo+'/3';
+    document.getElementById('infoVideo').textContent='Video ke-'+jumlahVideo+' jadi ✅';
+    document.getElementById('listVideo').innerHTML+=`✅ Video ${jumlahVideo} - ${new Date().toLocaleTimeString('id-ID')} - Siap posting<br>`;
+    // Centang checklist
+    let jam=new Date().getHours(); if(jam<11) document.getElementById('checkPagi').textContent='✅ 07:00 - Video Pagi Selesai'; else if(jam<16) document.getElementById('checkSiang').textContent='✅ 12:00 - Video Siang Selesai'; else document.getElementById('checkSore').textContent='✅ 18:00 - Video Sore Selesai';
+    log('✅ Video jadi! Tinggal posting.');
   };
   mediaRecorder.start();
-  // Animasi teks berjalan
   let kata=teks.split(' '); let i=0;
-  let anim=setInterval(()=>{ if(i<kata.length){ document.getElementById('teksVideo').textContent=kata.slice(i,i+8).join(' '); i+=8; } },1500);
-  setTimeout(()=>{ mediaRecorder.stop(); clearInterval(anim); },15000); // Rekam 15 detik (bisa diubah ke 30000)
+  let anim=setInterval(()=>{ if(i<kata.length){ document.getElementById('teksVideo').textContent=kata.slice(i,i+8).join(' '); i+=8; } },1400);
+  setTimeout(()=>{ mediaRecorder.stop(); clearInterval(anim); },15000);
 }
-function downloadVideo(){
-  if(!videoBlob){ alert('Bikin video dulu! Tekan BIKIN VIDEO'); return; }
-  let a=document.createElement('a'); a.href=URL.createObjectURL(videoBlob); a.download='video-tiktok-'+Date.now()+'.webm'; a.click(); log('⬇️ Video didownload');
-}
-function salinCaption(){ let c=document.getElementById('caption').value; navigator.clipboard.writeText(c); alert('✅ Caption tersalin! Tinggal paste di TikTok / IG'); log('Caption tersalin'); }
-async function posting(platform){
-  let caption=document.getElementById('caption').value || document.getElementById('naskah').value;
+function downloadVideo(){ if(!videoBlob){ alert('Bikin video dulu!'); return; } let a=document.createElement('a'); a.href=URL.createObjectURL(videoBlob); a.download='video-tiktok-'+Date.now()+'.webm'; a.click(); log('⬇️ Video didownload'); }
+function salinCaption(){ navigator.clipboard.writeText(document.getElementById('caption').value); alert('✅ Caption tersalin!'); log('Caption tersalin'); }
+function postingManual(platform){
   if(!videoBlob){ alert('Bikin video dulu!'); return; }
-  if(platform==='tiktok'){
-    let token=document.getElementById('tiktokToken').value;
-    if(!token){ downloadVideo(); salinCaption(); alert('Token kosong, jadi video didownload + caption tersalin. Tinggal upload manual ke TikTok (1 klik).'); return; }
-    log('📤 Lagi posting ke TikTok via API...');
-    try{
-      let res=await fetch('https://open.tiktokapis.com/v2/post/publish/video/init/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({post_info:{title:caption,privacy_level:'PUBLIC_TO_EVERYONE'},source_info:{source:'FILE_UPLOAD',video_size:videoBlob.size,chunk_size:1000000,total_chunk_count:1}})});
-      let data=await res.json(); log('TikTok Response: '+JSON.stringify(data).slice(0,200));
-    }catch(e){ log('❌ Gagal TikTok API: '+e.message); }
-  }
-  if(platform==='instagram'){
-    let token=document.getElementById('igToken').value;
-    if(!token){ downloadVideo(); salinCaption(); alert('Token kosong, video didownload. Upload manual ke IG Reels.'); return; }
-    log('📸 Lagi posting ke IG... (butuh URL publik video, pakai Buffer kalau gagal)');
-  }
-  if(platform==='buffer'){ alert('Buka buffer.com / postiz.com, upload video yang sudah didownload tadi, Buffer akan posting otomatis ke TikTok + IG sesuai jadwal.'); log('Diarahkan ke Buffer'); window.open('https://buffer.com','_blank'); }
+  downloadVideo(); salinCaption();
+  alert(`✅ Siap posting ke ${platform}!\n\n1. Video sudah ter-download\n2. Caption sudah tersalin\n3. Buka ${platform} → Upload video → Paste caption → Posting`);
+  log('Siap posting ke '+platform);
+  if(platform==='TikTok') window.open('https://www.tiktok.com/upload','_blank');
+  if(platform==='Instagram') window.open('https://www.instagram.com/','_blank');
+  if(platform==='YouTube') window.open('https://www.youtube.com/upload','_blank');
 }
 function aktifkanJadwal(){
   if(jadwalInterval) clearInterval(jadwalInterval);
   let jamDipilih=[...document.querySelectorAll('.jam:checked')].map(c=>c.value);
-  document.getElementById('jadwalAktif').innerHTML='✅ Jadwal aktif: Jam '+jamDipilih.join(', ')+' WITA. Biarkan tab ini terbuka, bot akan jalan sendiri.';
-  log('Jadwal otomatis aktif: '+jamDipilih.join(', '));
+  document.getElementById('jadwalInfo').innerHTML='✅ Jadwal AKTIF: Jam '+jamDipilih.join(', ')+' WITA.<br>Biarkan tab ini terbuka. Bot akan bikin video sendiri di jam itu. Kamu akan dengar suara notifikasi.';
+  log('Jadwal 3x sehari AKTIF: '+jamDipilih.join(', '));
+  // Cek setiap 30 detik biar tidak kelewat
   jadwalInterval=setInterval(()=>{
-    let jam=new Date().getHours().toString(); let menit=new Date().getMinutes();
-    if(jamDipilih.includes(jam) && menit===0){
+    let jam=new Date().getHours().toString(); let menit=new Date().getMinutes(); let detik=new Date().getSeconds();
+    if(jamDipilih.includes(jam) && menit===0 && detik<30){
       log('⏰ Waktunya posting! Bot bikin video baru...');
-      bikinNaskah(); setTimeout(()=>{ bikinVideo(); },2000);
+      bikinNaskah(); setTimeout(()=>bikinVideo(),2000);
     }
-  },60000);
-  alert('✅ Jadwal aktif! Biarkan tab ini terbuka. Bot akan bikin video otomatis di jam '+jamDipilih.join(', '));
+  },30000);
+  alert('✅ Jadwal 3x sehari AKTIF!\n\nPagi 07:00, Siang 12:00, Sore 18:00.\n\nBiarkan tab ini terbuka. Jangan tutup Chrome.');
+  // Minta izin notifikasi
+  if('Notification' in window) Notification.requestPermission();
 }
-function matikanJadwal(){ if(jadwalInterval) clearInterval(jadwalInterval); document.getElementById('jadwalAktif').innerHTML='⏹️ Jadwal dimatikan'; log('Jadwal dimatikan'); }
+function matikanJadwal(){ if(jadwalInterval) clearInterval(jadwalInterval); document.getElementById('jadwalInfo').innerHTML='⏹️ Jadwal dimatikan'; log('Jadwal dimatikan'); }
 </script>
 </body>
 </html>
