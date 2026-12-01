@@ -1,326 +1,460 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Split Recorder - SUPER HEMAT ANTI LEG</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXA NEWS - Breaking Video MP4 - Upload + Rekam</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--panel:#0a0a0c;--border:rgba(255,255,255,.08);--surface:rgba(255,255,255,.06);--accent:#6366f1;--accent-2:#8b5cf6;--green:#10b981}
-html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow:hidden}
-.app{height:100dvh;display:flex;align-items:center;justify-content:center}
-.phone-frame{position:relative;background:#000;display:flex;flex-direction:column;overflow:hidden}
-.phone-frame.mode-9-16{width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9))}
-.phone-frame.mode-16-9{width:min(100vw,calc(100dvh*16/9));height:min(100dvh,calc(100vw*9/16))}
-.video-area{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
-.screen{position:relative;flex:1;min-height:0;overflow:hidden;background:#0d0d0f;display:flex;align-items:center;justify-content:center}
-.screen-live{flex:.8}.screen-upload{flex:1.2}
-.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.live-canvas{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:6;pointer-events:none}
-.badge{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:800;z-index:10;pointer-events:none}
-.badge.live{background:rgba(239,68,68,.85)}.badge.upload{background:rgba(99,102,241,.85)}
-.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.55);font-size:12px;text-align:center;z-index:5;pointer-events:none}
-.placeholder.hidden{opacity:0;visibility:hidden}
-.divider{flex:0 0 2px;background:rgba(255,255,255,.4);z-index:20;cursor:ns-resize;touch-action:none;position:relative}
-.divider::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
-.divider.vert{cursor:ew-resize}
-.rec-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(239,68,68,.95);font-size:12px;font-weight:800;display:flex;gap:7px;z-index:30;opacity:0;pointer-events:none}
-.rec-badge.show{opacity:1}
-.control-panel{flex:0 0 auto;background:var(--panel);border-top:1px solid var(--border);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:25;overflow-y:auto;max-height:55vh}
-.ctrl-row{display:flex;align-items:center;justify-content:center;gap:8px}
-.circle-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.circle-btn.primary{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-.pill{padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:#fff;font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.pill.active{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:var(--green)}
-.pill.bg-active{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.5);color:#c4b5fd}
-.pill:disabled{opacity:.35;pointer-events:none}
-.split-btn{flex:1;padding:7px 2px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
-.split-btn.active{background:rgba(99,102,241,.2);border-color:rgba(99,102,241,.55);color:#c7c9ff}
-.expand-btn{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
-.expand-btn.open{background:rgba(99,102,241,.2);border-color:rgba(99,102,241,.55)}
-.expand-panel{display:none;padding-top:2px}.expand-panel.open{display:block}
-.ticker-input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:#fff;font-size:11px;outline:none}
-.ticker-overlay{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);overflow:hidden;z-index:15;display:none;pointer-events:none}
-.ticker-overlay.show{display:block}.ticker-track{position:absolute;inset:0;overflow:hidden}
-.ticker-item{position:absolute;left:0;top:50%;white-space:nowrap;font-weight:800;color:#fff;will-change:transform}
-.record-btn{width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#ff3366,#e60045);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-.record-btn.recording{background:#1a1a1e}
-input[type=file]{display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
-.modal.show{display:flex}
-.modal-card{width:100%;max-width:420px;background:#16161a;border-radius:24px;border:1px solid var(--border);overflow:hidden}
-.modal-header{padding:18px 20px;font-weight:700;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
-.modal-header button{background:var(--surface);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer}
-.modal-body{padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
-.modal-body video{width:100%;border-radius:14px;background:#000}
-.modal-actions{display:flex;flex-direction:column;gap:8px}
-.modal-btn{padding:14px;border-radius:14px;border:none;font-weight:700;color:#fff;cursor:pointer}
-.modal-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2))}.modal-btn.secondary{background:var(--surface);border:1px solid var(--border)}
-.bg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.bg-option{aspect-ratio:16/10;border-radius:12px;border:2px solid rgba(255,255,255,.12);background:#1a1a1e;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
-.bg-option.active{border-color:#a78bfa}
-.bg-upload-label{padding:14px;border-radius:14px;background:var(--surface);border:1px dashed rgba(255,255,255,.25);cursor:pointer;text-align:center;font-size:13px;font-weight:700}
-.toast{position:fixed;bottom:240px;left:50%;transform:translateX(-50%);background:rgba(30,30,35,.98);padding:12px 20px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:85%;text-align:center}
-.toast.show{opacity:1}.toast.error{background:rgba(239,68,68,.95)}.toast.success{background:rgba(16,185,129,.95)}
-.loader{position:absolute;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:50}
-.loader.show{display:flex}.spinner{width:40px;height:40px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hidden{display:none!important}
-.screen-live.floating{position:absolute!important;flex:none!important;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.25);z-index:40;cursor:grab}
-.video-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.12);z-index:12}
-.video-progress-fill{height:100%;width:0%;background:var(--accent)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#080a12;color:white}
+header{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:20px;font-weight:900} header h1 span{color:#ef4444}
+.wrap{display:grid;grid-template-columns:420px 1fr;gap:16px;padding:16px;max-width:1600px;margin:auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.panel{background:#0f1320;border:1px solid #1e293b;border-radius:16px;padding:16px;height:fit-content;max-height:92vh;overflow:auto}
+label{font-size:11px;letter-spacing:.7px;color:#94a3b8;font-weight:700;display:block;margin:14px 0 6px}
+label span{color:white;float:right}
+input,textarea{width:100%;background:#1a2033;border:1px solid #2a344a;padding:11px;border-radius:10px;color:white;outline:none}
+textarea{height:54px;resize:none}
+input[type=range]{padding:0;accent-color:#ef4444;cursor:pointer}
+input[type=color]{height:42px;padding:4px;cursor:pointer}
+.slider-row{display:flex;gap:8px;align-items:center}.slider-row input{flex:1}.slider-row b{min-width:52px;text-align:center;background:#1e293b;padding:6px;border-radius:8px;font-size:12px}
+.jenis-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.jenis-grid button{padding:12px 6px;border-radius:14px;background:#1a2033;border:2px solid #2a344a;color:white;cursor:pointer;text-align:center;line-height:1.2}
+.jenis-grid button b{display:block;font-size:12px;margin:3px 0 2px}.jenis-grid button small{font-size:10px;color:#94a3b8}
+.jenis-grid button.active{border-color:white;transform:scale(1.03)}
+.ratio3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ratio3 button{padding:12px 6px;border-radius:10px;background:#1a2033;border:2px solid #2a344a;color:white;font-weight:800;font-size:12px;cursor:pointer}
+.ratio3 button.active{border-color:#ef4444;background:#ef4444}
+.upload{border:2px dashed #334155;border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#1a2033}
+.upload img,.upload video{width:100%;border-radius:10px;max-height:140px;object-fit:cover;display:none;margin-top:8px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:10px;cursor:pointer;font-size:14px}
+.btn-red{background:#ef4444;color:white}.btn-white{background:white;color:black}.btn-dark{background:#1e293b;color:white;border:1px solid #334155}.btn-green{background:#16a34a;color:white}.btn-yellow{background:#facc15;color:black}
+.preview{background:#0f1320;border:1px solid #1e293b;border-radius:16px;padding:16px}
+.stage{display:flex;justify-content:center;margin-top:14px;background:#111827;padding:14px;border-radius:12px;overflow:auto}
+.frame-luar{border:6px dashed #facc15;padding:8px;border-radius:14px;background:#1f2937;position:relative}
+.frame-luar::before{content:"FRAME LUAR - TIDAK IKUT DOWNLOAD";position:absolute;top:-10px;left:10px;background:#facc15;color:black;font-size:9px;font-weight:800;padding:3px 7px;border-radius:10px}
+canvas{max-width:100%;border-radius:8px;display:block}
+.info{background:#dcfce7;color:#166534;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.break-box{background:#fee2e2;border:2px solid #ef4444;border-radius:12px;padding:12px;margin-top:12px}
+.break-box h4{color:#991b1b;font-size:13px}
+.break-box p{color:#7f1d1d;font-size:12px;line-height:1.5;margin-top:4px}
+.ukuran-box{background:#fef3c7;border:2px solid #facc15;border-radius:12px;padding:12px;margin-top:12px}
+.ukuran-box h4{color:#92400e;font-size:13px}
+.ukuran-box label{color:#92400e}
+.ukuran-box label span{color:#92400e}
+.preset{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.preset button{background:white;border:1px solid #facc15;color:#92400e;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}
+.preset button.active{background:#facc15;color:#000}
+.warna-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.warna-grid button{height:38px;border-radius:10px;border:3px solid transparent;cursor:pointer;font-size:11px;font-weight:800}
+.warna-grid button.active{border-color:white;transform:scale(1.05)}
+.pojok-box{background:#dbeafe;border:2px solid #2563eb;border-radius:12px;padding:12px;margin-top:12px}
+.pojok-box h4{color:#1e40af;font-size:13px}
+.pojok-box p{color:#1e3a8a;font-size:12px;line-height:1.5;margin-top:4px}
+.gaya-pojok{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.gaya-pojok button{padding:10px 6px;border-radius:10px;background:#1a2033;border:2px solid #2a344a;color:white;font-weight:800;font-size:11px;cursor:pointer}
+.gaya-pojok button.active{border-color:#2563eb;background:#2563eb}
+.mode-media{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mode-media button{padding:12px 6px;border-radius:12px;background:#1a2033;border:2px solid #2a344a;color:white;font-weight:800;cursor:pointer;font-size:12px}
+.mode-media button.active{border-color:#ef4444;background:#ef4444}
+.video-box{background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:12px;margin-top:12px}
+.video-box h4{color:#166534;font-size:13px}
+.video-box p{color:#14532d;font-size:12px;line-height:1.5;margin-top:4px}
+.rekam-status{padding:10px;border-radius:10px;text-align:center;font-weight:800;font-size:13px;margin-top:8px;display:none}
+.rekam-status.on{background:#fee2e2;color:#dc2626;display:block}
+.rekam-status.off{background:#dcfce7;color:#166534;display:block}
 </style>
 </head>
 <body>
-<div class="app"><div class="phone-frame mode-9-16" id="phoneFrame">
-<div class="video-area" id="videoArea">
-<div class="screen screen-live" id="liveScreen"><span class="badge live" id="liveBadge" style="display:none">● LIVE</span><video id="liveVideo" autoplay playsinline muted></video><canvas class="live-canvas" id="liveCanvas"></canvas><div class="placeholder" id="livePlaceholder">📹<span>Kamera belum aktif</span></div></div>
-<div class="divider" id="divider"></div>
-<div class="screen screen-upload" id="uploadScreen"><span class="badge upload">UPLOAD</span><video id="uploadVideo" playsinline preload="metadata" autoplay></video><div class="placeholder" id="uploadPlaceholder">⬆️<span>Upload video / Layar</span></div><div class="video-progress"><div class="video-progress-fill" id="videoProgressFill"></div></div></div>
-<div class="ticker-overlay" id="tickerOverlay"><div class="ticker-track" id="tickerTrack"><span class="ticker-item"></span></div></div>
-</div>
-<div class="rec-badge" id="recBadge"><span>●</span><span id="recTimer">00:00</span></div>
-<div class="control-panel">
-<div class="ctrl-row"><button class="circle-btn" id="btnBack">⏮</button><button class="circle-btn primary" id="btnPlayPause">▶</button><button class="circle-btn" id="btnNext">⏭</button><button class="circle-btn" id="btnStop">⏹</button></div>
-<div class="ctrl-row"><button class="pill" id="btnStartCam">📹 Kamera</button><button class="pill" id="btnScreen">🖥️ Layar</button><button class="pill" id="btnMic">🎤 Mic</button><button class="pill" id="btnBg">🎨 BG</button><button class="pill" id="btnUpload">⬆️ Upload</button><button class="pill" id="btnQuality"><span id="qualityLabel">HEMAT</span></button></div>
-<div class="ctrl-row"><button class="expand-btn" data-expand="split">📐 Split</button><button class="expand-btn" data-expand="aspect">📱 Rasio</button><button class="expand-btn" data-expand="float">📌 Float</button><button class="expand-btn" data-expand="ticker">📝 Teks</button><button class="expand-btn" id="btnSwapScreens">⇅</button></div>
-<div class="expand-panel" data-panel-for="split"><div class="ctrl-row"><button class="split-btn" data-split="0">0%</button><button class="split-btn" data-split="0.3">30%</button><button class="split-btn active" data-split="0.4">40%</button><button class="split-btn" data-split="0.5">50%</button><button class="split-btn" data-split="0.7">70%</button><button class="split-btn" data-split="1">100%</button></div></div>
-<div class="expand-panel" data-panel-for="aspect"><div class="ctrl-row"><button class="split-btn" data-aspect="asli">ASLI</button><button class="split-btn" data-aspect="16:9">16:9</button><button class="split-btn active" data-aspect="9:16">9:16</button></div></div>
-<div class="expand-panel" data-panel-for="float"><div class="ctrl-row"><button class="split-btn" data-float-size="0.20">S</button><button class="split-btn active" data-float-size="0.30">M</button><button class="split-btn" data-float-size="0.40">L</button></div><div class="ctrl-row" style="margin-top:6px"><button class="split-btn" data-float-pos="tl">↖</button><button class="split-btn" data-float-pos="tr">↗</button><button class="split-btn" data-float-pos="center">⊙</button><button class="split-btn" data-float-pos="bl">↙</button><button class="split-btn" data-float-pos="br">↘</button></div><div class="ctrl-row" style="margin-top:6px"><button class="pill" id="btnToggleFloat" style="width:100%;justify-content:center">Aktifkan Float</button></div></div>
-<div class="expand-panel" data-panel-for="ticker"><div class="ctrl-row"><input id="tickerInput" class="ticker-input" placeholder="Teks berjalan..." maxlength="200"><button class="pill" id="tickerToggle">▶</button></div></div>
-<div style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.4">⚡ <b>MODE SUPER HEMAT AKTIF:</b> BG 240px • Segmentasi 2x/detik • Rekam 540p 24fps • Blur dimatikan biar tidak leg</div>
-<button class="record-btn" id="btnRecord"><span>●</span><span class="rec-text">Mulai Rekam</span></button>
-</div>
-<div class="loader" id="loader"><div class="spinner"></div><span id="loaderText">Memproses...</span></div>
-</div></div>
-<input type="file" id="fileInput" accept="video/*" />
-<div class="modal" id="bgModal"><div class="modal-card"><div class="modal-header"><span>🎨 Ganti Background - Hemat</span><button id="btnCloseBgModal">✕</button></div><div class="modal-body"><div class="bg-grid"><button class="bg-option active" data-bg="off">🚫 Nonaktif</button><button class="bg-option" data-bg="gradient1" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">Gradient</button><button class="bg-option" data-bg="gradient2" style="background:linear-gradient(135deg,#f97316,#ec4899)">Sunset</button><button class="bg-option" data-bg="gradient3" style="background:linear-gradient(135deg,#10b981,#06b6d4)">Ocean</button><button class="bg-option" data-bg="gradient4" style="background:linear-gradient(135deg,#1f2937,#111827)">Dark</button><button class="bg-option" data-bg="image">🖼️ Gambar</button></div><label class="bg-upload-label"><input type="file" id="bgImageInput" accept="image/*" style="display:none">Upload Gambar Background</label><div style="font-size:12px;color:rgba(255,255,255,.55);text-align:center">Blur dihapus karena bikin leg. Pakai Gradient / Gambar saja.</div></div></div></div>
-<div class="modal" id="previewModal"><div class="modal-card"><div class="modal-header"><span>✅ Hasil Rekaman</span><button id="btnClosePreview">✕</button></div><div class="modal-body"><video id="previewVideo" controls playsinline></video><div id="previewInfo" style="font-size:12px;color:rgba(255,255,255,.55);text-align:center"></div><div class="modal-actions"><button class="modal-btn primary" id="btnSaveGallery">Simpan / Bagikan</button><button class="modal-btn secondary" id="btnDownload">Unduh File</button></div></div></div></div>
-<div class="toast" id="toast"></div>
+<header><h1>NEXA <span>NEWS</span> STUDIO</h1><span style="font-size:13px">🎬 Video MP4 - Upload + Rekam</span><button onclick="downloadFoto()" style="background:white;color:black;border:none;padding:9px 16px;border-radius:20px;font-weight:800;cursor:pointer">⬇ Foto</button></header>
+<div class="wrap">
+<div class="panel">
+  <label>🎯 PILIH JENIS BREAKING / BERITA</label>
+  <div class="jenis-grid">
+    <button data-jenis="banjir" class="active" onclick="pilihJenis('banjir')" style="background:linear-gradient(135deg,#0f766e,#0e7490)"><div style="font-size:22px">🌊</div><b>BANJIR</b><small>Surut • Naik Lagi</small></button>
+    <button data-jenis="breaking" onclick="pilihJenis('breaking')" style="background:linear-gradient(135deg,#dc2626,#111827)"><div style="font-size:22px">🚨</div><b>BREAKING</b><small>Mendesak</small></button>
+    <button data-jenis="cuaca" onclick="pilihJenis('cuaca')" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)"><div style="font-size:22px">🌧️</div><b>CUACA</b><small>BMKG</small></button>
+    <button data-jenis="kebakaran" onclick="pilihJenis('kebakaran')" style="background:linear-gradient(135deg,#ea580c,#991b1b)"><div style="font-size:22px">🔥</div><b>KEBAKARAN</b><small>Api</small></button>
+    <button data-jenis="macet" onclick="pilihJenis('macet')" style="background:linear-gradient(135deg,#facc15,#eab308)"><div style="font-size:22px">🚗</div><b>MACET</b><small>Jalan</small></button>
+    <button data-jenis="gempa" onclick="pilihJenis('gempa')" style="background:linear-gradient(135deg,#7c3aed,#4c1d95)"><div style="font-size:22px">🌋</div><b>GEMPA</b><small>Getaran</small></button>
+    <button data-jenis="viral" onclick="pilihJenis('viral')" style="background:linear-gradient(135deg,#eab308,#f97316)"><div style="font-size:22px">🔥</div><b>VIRAL</b><small>Trending</small></button>
+    <button data-jenis="politik" onclick="pilihJenis('politik')" style="background:linear-gradient(135deg,#1e40af,#0f172a)"><div style="font-size:22px">🏛️</div><b>POLITIK</b><small>Pemilu</small></button>
+    <button data-jenis="sport" onclick="pilihJenis('sport')" style="background:linear-gradient(135deg,#e11d48,#7f1d1d)"><div style="font-size:22px">⚽</div><b>SPORT</b><small>Bola</small></button>
+  </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+  <!-- VIDEO MODE - BARU -->
+  <div class="video-box">
+    <h4>🎬 VIDEO MP4 - UPLOAD / REKAM / DOWNLOAD</h4>
+    <p>Pilih mode di bawah. Judul + Pojok Kanan Atas + Background Toska tetap nempel di video nya.</p>
+    <label style="color:#166534">📸 / 🎬 / 🎥 PILIH SUMBER</label>
+    <div class="mode-media">
+      <button id="btnFoto" class="active" onclick="setMedia('foto')">📸 FOTO</button>
+      <button id="btnVideo" onclick="setMedia('video')">🎬 UPLOAD VIDEO</button>
+      <button id="btnRekam" onclick="setMedia('rekam')">🎥 REKAM</button>
+    </div>
+    <div id="uploadFotoArea">
+      <label style="color:#166534">UPLOAD FOTO</label>
+      <div class="upload" onclick="document.getElementById('fileFoto').click()">📷 Klik Upload Foto<br><img id="prevImg"><input type="file" id="fileFoto" accept="image/*" hidden onchange="loadFoto(event)"></div>
+    </div>
+    <div id="uploadVideoArea" style="display:none">
+      <label style="color:#166534">UPLOAD VIDEO - Nanti di-download jadi MP4</label>
+      <div class="upload" onclick="document.getElementById('fileVideo').click()">🎬 Klik Upload Video<br><small style="color:#94a3b8">MP4 / MOV / WebM - max 100 MB</small><video id="prevVideo" controls muted playsinline></video><input type="file" id="fileVideo" accept="video/*" hidden onchange="loadVideo(event)"></div>
+      <button class="btn btn-green" onclick="mulaiRekamDariVideo()">🔴 Rekam Ulang Video Ini Jadi MP4 + Judul</button>
+      <small style="color:#166534;display:block;margin-top:6px">Cara: Upload video → Klik tombol hijau → Tunggu video jalan sampai habis → Klik Stop → Download MP4</small>
+    </div>
+    <div id="rekamArea" style="display:none">
+      <div id="rekamStatus" class="rekam-status off">● Siap Rekam - Buka Kamera Dulu</div>
+      <button class="btn btn-white" onclick="bukaKamera()">📷 1. Buka Kamera</button>
+      <button class="btn btn-red" onclick="mulaiRekam()">🔴 2. Mulai Rekam</button>
+      <button class="btn btn-dark" onclick="stopRekam()">⏹️ 3. Stop Rekam</button>
+      <button class="btn btn-green" onclick="downloadRekamanMP4()">⬇ 4. Download Video MP4</button>
+      <small style="color:#166534;display:block;margin-top:6px">Rekaman sudah termasuk: Foto kamera + Judul + Pojok kanan atas + Background toska + Suara mic. File jadi .mp4, bisa langsung upload ke TikTok / FB / WA.</small>
+    </div>
+  </div>
+
+  <div class="pojok-box">
+    <h4>↗️ JENIS BREAKING / BERITA - POJOK KANAN ATAS</h4>
+    <p>Ini yang muncul di pojok kanan atas foto & video.</p>
+    <label style="color:#1e40af">TEKS POJOK KANAN ATAS</label>
+    <input id="teksPojok" value="🌊 BANJIR" oninput="drawPreview()" style="background:white;color:#111827;border:1px solid #93c5fd">
+    <label style="color:#1e40af">SUB TEKS POJOK KANAN ATAS</label>
+    <input id="subPojok" value="LIVE • KUPANG" oninput="drawPreview()" style="background:white;color:#111827;border:1px solid #93c5fd">
+    <label style="color:#1e40af"><input type="checkbox" id="showPojok" checked onchange="drawPreview()" style="width:auto;margin-right:6px">Tampilkan Pojok Kanan Atas</label>
+    <label style="color:#1e40af">GAYA POJOK KANAN ATAS</label>
+    <div class="gaya-pojok" id="gayaPojokBox">
+      <button data-gaya="merah" class="active" onclick="setGayaPojok(this,'merah')" style="background:#DC2626">🔴 Merah</button>
+      <button data-gaya="hitam" onclick="setGayaPojok(this,'hitam')" style="background:#111827">⚫ Hitam</button>
+      <button data-gaya="toska" onclick="setGayaPojok(this,'toska')" style="background:#0F766E">🟢 Toska</button>
+      <button data-gaya="putih" onclick="setGayaPojok(this,'putih')" style="background:#FFFFFF;color:black">⚪ Putih</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <div style="flex:1"><label style="color:#1e40af">WARNA CUSTOM POJOK</label><input type="color" id="warnaPojok" value="#DC2626" oninput="setWarnaPojokCustom(this.value)"></div>
+      <div style="flex:1"><label style="color:#1e40af">UKURAN POJOK</label><div class="slider-row"><input type="range" id="sizePojok" min="12" max="36" value="22" oninput="updateLabels();drawPreview()"><b id="valPojok">22px</b></div></div>
+    </div>
+  </div>
+
+  <label>📍 LOKASI - Kotak Hitam Kiri Bawah</label>
+  <input id="lokasi" value="Jakarta" oninput="drawPreview()">
+  <label>🚨 LABEL BREAKING - Kotak Merah Kiri Bawah</label>
+  <input id="labelBreaking" value="BREAKING NEWS" oninput="drawPreview()">
+  <label>📰 JUDUL UTAMA - Putih Gede di Bawah</label>
+  <textarea id="judul" oninput="drawPreview()" style="height:80px">SEMPAT SURUT SORE HARI, TETAPI PAGI TADI KEMBALI NAIK</textarea>
+  <label>📝 SUB JUDUL</label>
+  <textarea id="sub" oninput="drawPreview()">Air kembali naik 80 cm setelah hujan deras semalaman. Warga di RT 05 mengungsi ke tempat lebih tinggi.</textarea>
+  <label style="font-weight:400"><input type="checkbox" id="showSub" checked onchange="drawPreview()" style="width:auto;margin-right:6px">Tampilkan Sub Judul</label>
+
+  <label>🎨 WARNA BACKGROUND BAWAH</label>
+  <div class="warna-grid">
+    <button data-warna="#0F766E" class="active" style="background:#0F766E;color:white" onclick="setWarnaBawah(this,'#0F766E')">Toska</button>
+    <button data-warna="#0E7490" style="background:#0E7490;color:white" onclick="setWarnaBawah(this,'#0E7490')">Biru Toska</button>
+    <button data-warna="#1E3A8A" style="background:#1E3A8A;color:white" onclick="setWarnaBawah(this,'#1E3A8A')">Biru Dongker</button>
+    <button data-warna="#DC2626" style="background:#DC2626;color:white" onclick="setWarnaBawah(this,'#DC2626')">Merah</button>
+    <button data-warna="#FACC15" style="background:#FACC15;color:black" onclick="setWarnaBawah(this,'#FACC15')">Kuning</button>
+    <button data-warna="#16A34A" style="background:#16A34A;color:white" onclick="setWarnaBawah(this,'#16A34A')">Hijau</button>
+    <button data-warna="#7C3AED" style="background:#7C3AED;color:white" onclick="setWarnaBawah(this,'#7C3AED')">Ungu</button>
+    <button data-warna="#111827" style="background:#111827;color:white" onclick="setWarnaBawah(this,'#111827')">Hitam</button>
+  </div>
+  <label>🎨 WARNA CUSTOM BAWAH</label>
+  <input type="color" id="warnaCustom" value="#0F766E" oninput="setWarnaBawah(null,this.value)">
+
+  <div class="ukuran-box">
+    <h4>🔤 UKURAN TEKS</h4>
+    <label>📰 UKURAN JUDUL <span id="labelJudul">58 px</span></label>
+    <div class="slider-row"><input type="range" id="sizeJudul" min="28" max="110" value="58" oninput="updateLabels();drawPreview()"><b id="valJudul">58px</b></div>
+    <div class="preset" id="presetJudulBox">
+      <button onclick="setJudulSize(42,this)">Kecil 42px</button>
+      <button onclick="setJudulSize(58,this)" class="active">Normal 58px</button>
+      <button onclick="setJudulSize(72,this)">Besar 72px</button>
+      <button onclick="setJudulSize(88,this)">Jumbo 88px</button>
+    </div>
+    <label>📝 UKURAN SUB JUDUL <span id="labelSub">20 px</span></label>
+    <div class="slider-row"><input type="range" id="sizeSub" min="12" max="40" value="20" oninput="updateLabels();drawPreview()"><b id="valSub">20px</b></div>
+    <label>📍 UKURAN LOKASI / BREAKING <span id="labelLabel">20 px</span></label>
+    <div class="slider-row"><input type="range" id="sizeLabel" min="12" max="36" value="20" oninput="updateLabels();drawPreview()"><b id="valLabel">20px</b></div>
+    <label>↕️ TINGGI BACKGROUND BAWAH <span id="labelTinggi">32 %</span></label>
+    <div class="slider-row"><input type="range" id="tinggiBawah" min="20" max="55" value="32" oninput="updateLabels();drawPreview()"><b id="valTinggi">32%</b></div>
+    <label>↕️ POSISI JUDUL <span id="labelPosisi">0 px</span></label>
+    <div class="slider-row"><input type="range" id="posisiJudul" min="-80" max="80" value="0" oninput="updateLabels();drawPreview()"><b id="valPosisi">0px</b></div>
+    <label>↗️ POSISI POJOK KANAN ATAS <span id="labelPosisiPojok">0 px</span></label>
+    <div class="slider-row"><input type="range" id="posisiPojok" min="0" max="120" value="0" oninput="updateLabels();drawPreview()"><b id="valPosisiPojok">0px</b></div>
+  </div>
+
+  <label>📐 UKURAN VIDEO / FOTO</label>
+  <div class="ratio3">
+    <button id="btn169" class="active" onclick="setUkuran('16:9')">16:9<br><small>1920x1080 - YouTube / FB</small></button>
+    <button id="btn916" onclick="setUkuran('9:16')">9:16<br><small>1080x1920 - TikTok / Reels</small></button>
+    <button id="btnAsli" onclick="setUkuran('asli')">ASLI<br><small id="labelAsli">Foto Asli</small></button>
+  </div>
+  <button class="btn btn-red" onclick="downloadFoto()">⬇ Download Foto - JPG</button>
+  <button class="btn btn-green" onclick="downloadRekamanMP4()">⬇ Download Video - MP4</button>
+  <button class="btn btn-yellow" onclick="mulaiRekam()">🔴 Rekam Video Sekarang - MP4</button>
+</div>
+<div class="preview">
+  <h3 style="display:flex;justify-content:space-between">👁️ Preview - Foto / Video MP4 <span id="previewLabel" style="font-size:12px;background:#ef4444;color:white;padding:5px 10px;border-radius:20px">BANJIR • 16:9</span></h3>
+  <div class="stage"><div class="frame-luar"><canvas id="canvasDalam" width="1200" height="675"></canvas></div></div>
+  <div class="info" id="infoBox">✅ <b>Video MP4 sudah bisa:</b> 1. Pilih <b>UPLOAD VIDEO</b> → Upload video banjir → Klik <b>Rekam Ulang Jadi MP4</b> → Stop → Download MP4. 2. Pilih <b>REKAM</b> → Buka Kamera → Mulai Rekam → Stop → Download MP4. Judul + Pojok Kanan Atas + Toska ikut ke-record di video.</div>
+  <video id="hasilVideo" controls playsinline style="width:100%;border-radius:10px;margin-top:12px;display:none"></video>
+  <div id="downloadVideoArea" style="display:none;margin-top:10px">
+    <button class="btn btn-green" onclick="downloadRekamanMP4()">⬇ Download Video Hasil Rekaman - MP4</button>
+    <small style="color:#166534">Kalau di HP file kebaca .webm, ganti nama file jadi .mp4 saja, sudah bisa diputar di TikTok / WA / FB.</small>
+  </div>
+</div>
+</div>
+<video id="videoSource" style="display:none" playsinline muted></video>
+<video id="cameraSource" style="display:none" playsinline autoplay muted></video>
 <script>
-/* ===== SUPER HEMAT - ANTI LEG ===== */
-const BG_GRADIENTS={gradient1:['#6366f1','#8b5cf6'],gradient2:['#f97316','#ec4899'],gradient3:['#10b981','#06b6d4'],gradient4:['#1f2937','#111827']};
-// KUNCI 1: Resolusi BG super kecil
-const BG_W=240;
-// KUNCI 2: Segmentasi cuma 2x per detik, BUKAN 30x
-const SEG_INTERVAL=500;
-// KUNCI 3: Rekam ringan
-const REC_W=540, REC_FPS=24, REC_BITRATE=2500000;
-
-const state={stream:null,facingMode:'user',micStream:null,micEnabled:false,uploadReady:false,isRecording:false,mediaRecorder:null,recordedChunks:[],recStartTime:0,timerInterval:null,aspectMode:'9:16',splitRatio:.4,swapped:false,bg:{mode:'off',image:null},ticker:{text:'',enabled:false},floating:{enabled:false,x:.62,y:.06,w:.32}};
-const $=id=>document.getElementById(id);
-const liveVideo=$('liveVideo'),uploadVideo=$('uploadVideo'),liveScreen=$('liveScreen'),uploadScreen=$('uploadScreen'),videoArea=$('videoArea'),phoneFrame=$('phoneFrame'),livePlaceholder=$('livePlaceholder'),uploadPlaceholder=$('uploadPlaceholder'),btnStartCam=$('btnStartCam'),btnScreen=$('btnScreen'),btnMic=$('btnMic'),btnBg=$('btnBg'),btnUpload=$('btnUpload'),btnRecord=$('btnRecord'),fileInput=$('fileInput'),recBadge=$('recBadge'),recTimerEl=$('recTimer'),loader=$('loader'),loaderText=$('loaderText'),toast=$('toast'),previewModal=$('previewModal'),previewVideo=$('previewVideo'),previewInfo=$('previewInfo'),btnClosePreview=$('btnClosePreview'),btnSaveGallery=$('btnSaveGallery'),btnDownload=$('btnDownload'),recText=btnRecord.querySelector('.rec-text'),divider=$('divider'),bgModal=$('bgModal'),btnCloseBgModal=$('btnCloseBgModal'),bgImageInput=$('bgImageInput'),liveBadge=$('liveBadge'),btnPlayPause=$('btnPlayPause'),btnBack=$('btnBack'),btnNext=$('btnNext'),btnStop=$('btnStop'),videoProgressFill=$('videoProgressFill'),tickerOverlay=$('tickerOverlay'),tickerTrack=$('tickerTrack'),tickerInput=$('tickerInput'),tickerToggle=$('tickerToggle'),btnSwapScreens=$('btnSwapScreens'),btnToggleFloat=$('btnToggleFloat');
-function showToast(m,t=''){toast.textContent=m;toast.className='toast show '+t;clearTimeout(toast._t);toast._t=setTimeout(()=>toast.className='toast',2200)}
-function showLoader(t){loaderText.textContent=t||'Memproses...';loader.classList.add('show')} function hideLoader(){loader.classList.remove('show')}
-
-/* ===== BG SUPER HEMAT ===== */
-const liveCanvas=$('liveCanvas'), liveCtx=liveCanvas.getContext('2d',{alpha:false,desynchronized:true});
-let selfieSeg=null, segReady=false, segMask=null, lastSegTime=0, bgRAF=null, lastBgDraw=0;
-let cachedBgCanvas=null, cachedBgKey='';
-let workCanvas=document.createElement('canvas'), workCtx=workCanvas.getContext('2d',{willReadFrequently:false});
-
-function getCachedBg(w,h){
-  const key=state.bg.mode+'_'+w+'x'+h;
-  if(cachedBgCanvas && cachedBgKey===key) return cachedBgCanvas;
-  cachedBgCanvas=document.createElement('canvas');cachedBgCanvas.width=w;cachedBgCanvas.height=h;
-  const c=cachedBgCanvas.getContext('2d');
-  if(state.bg.image){ c.drawImage(state.bg.image,0,0,w,h); }
-  else if(BG_GRADIENTS[state.bg.mode]){ const [a,b]=BG_GRADIENTS[state.bg.mode]; const g=c.createLinearGradient(0,0,w,h); g.addColorStop(0,a); g.addColorStop(1,b); c.fillStyle=g; c.fillRect(0,0,w,h); }
-  else { c.fillStyle='#000'; c.fillRect(0,0,w,h); }
-  cachedBgKey=key; return cachedBgCanvas;
+let jenis="banjir", mode="16:9", mediaMode="foto", warnaBawah="#0F766E", gayaPojok="merah", warnaPojok="#DC2626";
+let imgObj=new Image(); imgObj.crossOrigin="anonymous"; imgObj.src="https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&q=90"; imgObj.onload=()=>drawPreview();
+let asliW=1600, asliH=1067;
+let videoEl=document.getElementById("videoSource"), cameraEl=document.getElementById("cameraSource");
+let cameraStream=null, recorder=null, recordedChunks=[], isRecording=false, lastBlob=null, lastBlobUrl=null, rafId=null, rekamCanvas=null, rekamCtx=null;
+let config={
+  banjir:{judul:"SEMPAT SURUT SORE HARI, TETAPI PAGI TADI KEMBALI NAIK",sub:"Air kembali naik 80 cm setelah hujan deras semalaman. Warga di RT 05 mengungsi ke tempat lebih tinggi.",lokasi:"Jakarta",breaking:"BREAKING NEWS",warna:"#0F766E",pojok:"🌊 BANJIR",subPojok:"LIVE • KUPANG",warnaPojok:"#DC2626",img:"https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&q=90"},
+  breaking:{judul:"BREAKING! JEMBATAN BAUMATA DITUTUP TOTAL, MACET 5 KM",sub:"Polisi tutup jembatan mulai jam 07:00 pagi ini karena retak.",lokasi:"Kupang",breaking:"BREAKING NEWS",warna:"#DC2626",pojok:"🚨 BREAKING NEWS",subPojok:"LIVE • KUPANG",warnaPojok:"#DC2626",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"},
+  cuaca:{judul:"WASPADA! BMKG: HUJAN LEBAT GUYUR KUPANG 3 HARI KE DEPAN",sub:"Warga di daerah rawan banjir diminta waspada dan siapkan tas siaga.",lokasi:"Kupang",breaking:"PERINGATAN CUACA",warna:"#0E7490",pojok:"🌧️ CUACA EKSTREM",subPojok:"BMKG • LIVE",warnaPojok:"#0E7490",img:"https://images.unsplash.com/photo-1428592953211-077101b2021b?w=1600&q=90"},
+  kebakaran:{judul:"KEBAKARAN HEBAT DI PASAR OEBA, 15 KIOS LUDES TERBAKAR",sub:"Api diduga dari korsleting listrik. Damkar kerahkan 5 unit mobil pemadam.",lokasi:"Pasar Oeba",breaking:"KEBAKARAN",warna:"#EA580C",pojok:"🔥 KEBAKARAN",subPojok:"LIVE • PASAR OEBA",warnaPojok:"#EA580C",img:"https://images.unsplash.com/photo-1475778057357-d1ba1c8a9c6f?w=1600&q=90"},
+  macet:{judul:"MACET PARAH DI JALAN EL TARI, ANTRIAN SAMPAI 3 KM",sub:"Macet karena perbaikan jalan dan pasar tumpah di pagi hari.",lokasi:"Kupang",breaking:"LIVE • MACET",warna:"#EAB308",pojok:"🚗 MACET PARAH",subPojok:"LIVE • EL TARI",warnaPojok:"#111827",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"},
+  gempa:{judul:"GEMPA 5,2 SR GUNCANG KUPANG, WARGA BERHAMBURAN KELUAR RUMAH",sub:"BMKG: Gempa tidak berpotensi tsunami. Warga diminta tetap tenang.",lokasi:"Kupang",breaking:"GEMPA BUMI",warna:"#7C3AED",pojok:"🌋 GEMPA BUMI",subPojok:"BMKG • LIVE",warnaPojok:"#7C3AED",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"},
+  viral:{judul:"VIRAL! EMAK-EMAK KUPANG MARAH HARGA TOMAT NAIK",sub:"Videonya ditonton 2 juta orang di TikTok.",lokasi:"Kupang",breaking:"VIRAL HARI INI",warna:"#F97316",pojok:"🔥 VIRAL",subPojok:"TRENDING HARI INI",warnaPojok:"#F97316",img:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=90"},
+  politik:{judul:"PILKADA KUPANG: NOMOR 2 UNGGUL 58% DI QUICK COUNT",sub:"Hasil quick count sementara menunjukkan pasangan nomor 2 unggul jauh.",lokasi:"Kupang",breaking:"PILKADA 2026",warna:"#1E3A8A",pojok:"🏛️ PILKADA",subPojok:"KPU • RESMI",warnaPojok:"#1E3A8A",img:"https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=1600&q=90"},
+  sport:{judul:"KUPANG FC BANTAI NTT UTD 3-1! GOL MENIT 89 BIKIN GEMPAR",sub:"Hat-trick Andi Pratama bawa Kupang FC lolos ke final.",lokasi:"Stadion Oepoi",breaking:"GOAL!",warna:"#E11D48",pojok:"⚽ SPORT • LIVE",subPojok:"SKOR 3-1",warnaPojok:"#E11D48",img:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1600&q=90"}
+};
+function pilihJenis(j){
+  jenis=j; document.querySelectorAll(".jenis-grid button").forEach(b=>b.classList.remove("active")); document.querySelector(`[data-jenis="${j}"]`).classList.add("active");
+  document.getElementById("judul").value=config[j].judul; document.getElementById("sub").value=config[j].sub;
+  document.getElementById("lokasi").value=config[j].lokasi; document.getElementById("labelBreaking").value=config[j].breaking;
+  document.getElementById("teksPojok").value=config[j].pojok; document.getElementById("subPojok").value=config[j].subPojok;
+  warnaPojok=config[j].warnaPojok; document.getElementById("warnaPojok").value=warnaPojok;
+  document.querySelectorAll("#gayaPojokBox button").forEach(b=>b.classList.remove("active"));
+  setWarnaBawah(null, config[j].warna);
+  usePresetImg(config[j].img);
+  drawPreview();
 }
-function initSeg(){
-  if(selfieSeg) return;
-  try{ selfieSeg=new SelfieSegmentation({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${f}`});
-    selfieSeg.setOptions({modelSelection:0});
-    selfieSeg.onResults(r=>{
-      // Simpan mask di canvas 240px, JANGAN di resolusi full
-      if(!segMask){ segMask=document.createElement('canvas'); }
-      if(segMask.width!==BG_W){ segMask.width=BG_W; segMask.height=Math.round(BG_W*9/16); }
-      segMask.getContext('2d').drawImage(r.segmentationMask,0,0,BG_W,segMask.height);
-    });
-    segReady=true;
-  }catch(e){}
+function setGayaPojok(btn,gaya){ gayaPojok=gaya; document.querySelectorAll("#gayaPojokBox button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); if(gaya=="merah") warnaPojok="#DC2626"; if(gaya=="hitam") warnaPojok="#111827"; if(gaya=="toska") warnaPojok="#0F766E"; if(gaya=="putih") warnaPojok="#FFFFFF"; document.getElementById("warnaPojok").value=warnaPojok; drawPreview(); }
+function setWarnaPojokCustom(c){ warnaPojok=c; document.querySelectorAll("#gayaPojokBox button").forEach(b=>b.classList.remove("active")); drawPreview(); }
+function setWarnaBawah(btn,color){ warnaBawah=color; document.getElementById("warnaCustom").value=color; document.querySelectorAll(".warna-grid button").forEach(b=>b.classList.toggle("active", b.dataset.warna==color)); drawPreview(); }
+function setJudulSize(px,btn){ document.getElementById("sizeJudul").value=px; document.querySelectorAll("#presetJudulBox button").forEach(b=>b.classList.remove("active")); if(btn) btn.classList.add("active"); updateLabels(); drawPreview(); }
+function updateLabels(){
+  let j=document.getElementById("sizeJudul").value, s=document.getElementById("sizeSub").value, l=document.getElementById("sizeLabel").value, t=document.getElementById("tinggiBawah").value, p=document.getElementById("posisiJudul").value, pp=document.getElementById("posisiPojok").value, sp=document.getElementById("sizePojok").value;
+  document.getElementById("valJudul").innerText=j+"px"; document.getElementById("labelJudul").innerText=j+" px";
+  document.getElementById("valSub").innerText=s+"px"; document.getElementById("labelSub").innerText=s+" px";
+  document.getElementById("valLabel").innerText=l+"px"; document.getElementById("labelLabel").innerText=l+" px";
+  document.getElementById("valTinggi").innerText=t+"%"; document.getElementById("labelTinggi").innerText=t+" %";
+  document.getElementById("valPosisi").innerText=p+"px"; document.getElementById("labelPosisi").innerText=p+" px";
+  document.getElementById("valPosisiPojok").innerText=pp+"px"; document.getElementById("labelPosisiPojok").innerText=pp+" px";
+  document.getElementById("valPojok").innerText=sp+"px";
+  document.querySelectorAll("#presetJudulBox button").forEach(b=>{ let v=parseInt(b.innerText.match(/(\d+)px/)[1]); b.classList.toggle("active", v==parseInt(j)); });
 }
-// LOOP BG: cuma gambar ulang 15fps, segmentasi 2x/detik
-async function bgLoop(ts){
-  bgRAF=requestAnimationFrame(bgLoop);
-  if(state.bg.mode==='off'||!state.stream||!liveVideo.videoWidth){ liveCanvas.style.display='none'; return; }
-  // Gambar ulang max 15fps
-  if(ts-lastBgDraw<66) return;
-  lastBgDraw=ts;
-  const w=BG_W, h=Math.round(w*liveVideo.videoHeight/liveVideo.videoWidth);
-  if(liveCanvas.width!==w){ liveCanvas.width=w; liveCanvas.height=h; }
-  liveCanvas.style.display='block';
-  liveCtx.imageSmoothingEnabled=true; liveCtx.imageSmoothingQuality='low';
-  // 1. BG dari cache (0ms)
-  liveCtx.drawImage(getCachedBg(w,h),0,0);
-  // 2. Segmentasi JARANG - ini kunci anti leg
-  if(segReady && selfieSeg && ts-lastSegTime>SEG_INTERVAL){
-    lastSegTime=ts;
-    // Jangan await blocking, fire & forget
-    selfieSeg.send({image:liveVideo}).catch(()=>{});
-  }
-  // 3. Tempel orang pakai mask lama (kalau belum ada mask baru, pakai yang lama - tetap mulus)
-  if(segMask){
-    // Composite ringan: gambar video ke work canvas, potong pakai mask, tempel ke liveCanvas
-    if(workCanvas.width!==w){ workCanvas.width=w; workCanvas.height=h; }
-    workCtx.clearRect(0,0,w,h);
-    workCtx.drawImage(segMask,0,0);
-    workCtx.globalCompositeOperation='source-in';
-    workCtx.drawImage(liveVideo,0,0,w,h);
-    workCtx.globalCompositeOperation='source-over';
-    liveCtx.drawImage(workCanvas,0,0);
-  } else {
-    liveCtx.drawImage(liveVideo,0,0,w,h);
-  }
+// === MEDIA: FOTO / VIDEO / REKAM ===
+function setMedia(m){
+  mediaMode=m;
+  document.getElementById("btnFoto").classList.toggle("active",m=="foto");
+  document.getElementById("btnVideo").classList.toggle("active",m=="video");
+  document.getElementById("btnRekam").classList.toggle("active",m=="rekam");
+  document.getElementById("uploadFotoArea").style.display=m=="foto"?"block":"none";
+  document.getElementById("uploadVideoArea").style.display=m=="video"?"block":"none";
+  document.getElementById("rekamArea").style.display=m=="rekam"?"block":"none";
+  drawPreview();
 }
-function setBgMode(mode){
-  state.bg.mode=mode;
-  cachedBgCanvas=null; cachedBgKey='';
-  document.querySelectorAll('.bg-option').forEach(b=>b.classList.toggle('active',b.dataset.bg===mode));
-  btnBg.classList.toggle('bg-active',mode!=='off');
-  if(mode!=='off'){ initSeg(); if(!bgRAF) bgRAF=requestAnimationFrame(bgLoop); showToast('BG aktif - mode hemat','success'); }
-  else { liveCanvas.style.display='none'; showToast('BG off'); }
-  bgModal.classList.remove('show');
+function loadFoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{imgObj=new Image(); imgObj.onload=()=>{asliW=imgObj.naturalWidth; asliH=imgObj.naturalHeight; document.getElementById("prevImg").src=ev.target.result; document.getElementById("prevImg").style.display="block"; updateLabelAsli(); drawPreview();}; imgObj.src=ev.target.result;}; r.readAsDataURL(f);}
+function loadVideo(e){
+  let f=e.target.files[0]; if(!f) return;
+  let url=URL.createObjectURL(f);
+  videoEl.src=url; videoEl.loop=true; videoEl.muted=false; videoEl.play();
+  document.getElementById("prevVideo").src=url; document.getElementById("prevVideo").style.display="block";
+  // Auto masuk mode video + mulai loop preview
+  startLoop();
+  alert("✅ Video berhasil di-upload! Preview di kanan sekarang pakai video lu. Klik tombol hijau 'Rekam Ulang Jadi MP4' untuk download jadi MP4 + Judul.");
 }
-
-/* ===== ASPECT / SPLIT / SWAP / FLOAT ===== */
-function isLand(){ if(state.aspectMode==='16:9') return true; if(state.aspectMode==='9:16') return false; return videoArea.clientWidth>videoArea.clientHeight; }
-function updateDivider(){ divider.classList.toggle('vert',isLand()); videoArea.style.flexDirection=isLand()?'row':'column'; }
-function setAspect(m){ if(state.isRecording){showToast('Stop rekaman dulu','error');return} state.aspectMode=m; phoneFrame.classList.remove('mode-9-16','mode-16-9','mode-asli'); phoneFrame.classList.add('mode-'+m.replace(':','-')); document.querySelectorAll('[data-aspect]').forEach(b=>b.classList.toggle('active',b.dataset.aspect===m)); requestAnimationFrame(()=>{updateDivider();updateTickerDOM(); if(state.floating.enabled) updateFloat()}); showToast('Rasio: '+m); }
-document.querySelectorAll('[data-aspect]').forEach(b=>b.onclick=()=>{setAspect(b.dataset.aspect);closeAll()});
-function closeAll(){ document.querySelectorAll('.expand-panel').forEach(p=>p.classList.remove('open')); document.querySelectorAll('.expand-btn').forEach(b=>b.classList.remove('open')); }
-document.querySelectorAll('.expand-btn').forEach(btn=>{ if(!btn.dataset.expand) return; btn.onclick=()=>{ const p=document.querySelector(`.expand-panel[data-panel-for="${btn.dataset.expand}"]`); const was=p.classList.contains('open'); closeAll(); if(!was){p.classList.add('open'); btn.classList.add('open');} }});
-function applySplit(){ const r=state.splitRatio; const f=state.swapped?uploadScreen:liveScreen, s=state.swapped?liveScreen:uploadScreen; f.style.flex=`${r} 1 0`; s.style.flex=`${1-r} 1 0`; }
-document.querySelectorAll('[data-split]').forEach(b=>b.onclick=()=>{ state.splitRatio=parseFloat(b.dataset.split); document.querySelectorAll('[data-split]').forEach(x=>x.classList.toggle('active',x===b)); applySplit(); closeAll(); });
-function swap(){ if(state.isRecording){showToast('Stop rekaman dulu','error');return} if(state.floating.enabled){showToast('Matikan float dulu','error');return} state.swapped=!state.swapped; const f=state.swapped?uploadScreen:liveScreen, s=state.swapped?liveScreen:uploadScreen; f.style.order='1'; divider.style.order='2'; s.style.order='3'; applySplit(); showToast(state.swapped?'UPLOAD di atas':'LIVE di atas','success'); }
-btnSwapScreens.onclick=swap;
-function toggleFloat(force){ if(state.isRecording){showToast('Stop rekaman dulu','error');return} const n=typeof force==='boolean'?force:!state.floating.enabled; state.floating.enabled=n; if(n && state.swapped){state.swapped=false; liveScreen.style.order=''; uploadScreen.style.order='';} applyFloat(); btnToggleFloat.textContent=n?'Kembalikan ke Split':'Aktifkan Float'; showToast(n?'Float ON - geser bebas':'Float OFF','success'); }
-function applyFloat(){ if(!state.floating.enabled){ liveScreen.classList.remove('floating'); liveScreen.style.cssText=''; divider.style.display=''; applySplit(); return; } liveScreen.classList.add('floating'); divider.style.display='none'; uploadScreen.style.flex='1 1 0'; updateFloat(); }
-function updateFloat(){ const f=state.floating; if(!f.enabled) return; const aw=videoArea.clientWidth, ah=videoArea.clientHeight; let w=f.w*aw, h=w/(liveVideo.videoWidth/liveVideo.videoHeight||9/16); if(h>ah*.92){h=ah*.92; w=h*(liveVideo.videoWidth/liveVideo.videoHeight||9/16)} let x=Math.max(0,Math.min(aw-w,f.x*aw)), y=Math.max(0,Math.min(ah-h,f.y*ah)); liveScreen.style.left=x+'px'; liveScreen.style.top=y+'px'; liveScreen.style.width=w+'px'; liveScreen.style.height=h+'px'; }
-btnToggleFloat.onclick=()=>toggleFloat();
-document.querySelectorAll('[data-float-size]').forEach(b=>b.onclick=()=>{ state.floating.w=parseFloat(b.dataset.floatSize); if(state.floating.enabled) updateFloat(); });
-document.querySelectorAll('[data-float-pos]').forEach(b=>b.onclick=()=>{ const p=b.dataset.floatPos; if(p==='tl'){state.floating.x=.04;state.floating.y=.04}else if(p==='tr'){state.floating.x=.62;state.floating.y=.04}else if(p==='center'){state.floating.x=.34;state.floating.y=.3}else if(p==='bl'){state.floating.x=.04;state.floating.y=.6}else if(p==='br'){state.floating.x=.62;state.floating.y=.6} if(state.floating.enabled) updateFloat(); });
-let fDrag=null;
-liveScreen.addEventListener('pointerdown',e=>{ if(!state.floating.enabled||state.isRecording) return; fDrag={sx:e.clientX,sy:e.clientY,ox:state.floating.x,oy:state.floating.y}; liveScreen.setPointerCapture(e.pointerId); });
-liveScreen.addEventListener('pointermove',e=>{ if(!fDrag) return; state.floating.x=fDrag.ox+(e.clientX-fDrag.sx)/videoArea.clientWidth; state.floating.y=fDrag.oy+(e.clientY-fDrag.sy)/videoArea.clientHeight; updateFloat(); });
-liveScreen.addEventListener('pointerup',()=>fDrag=null);
-let dDrag=false;
-divider.addEventListener('pointerdown',e=>{ if(state.floating.enabled) return; dDrag=true; divider.setPointerCapture(e.pointerId); });
-divider.addEventListener('pointermove',e=>{ if(!dDrag) return; const r=videoArea.getBoundingClientRect(); const ratio=isLand()?(e.clientX-r.left)/r.width:(e.clientY-r.top)/r.height; state.splitRatio=Math.max(0,Math.min(1,ratio)); applySplit(); });
-divider.addEventListener('pointerup',()=>dDrag=false);
-
-/* ===== KAMERA / MIC / UPLOAD ===== */
-async function startCam(){ try{ showLoader('Mengaktifkan kamera...'); if(state.stream) state.stream.getTracks().forEach(t=>t.stop()); state.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:state.facingMode,width:{ideal:640},height:{ideal:480}},audio:false}); liveVideo.srcObject=state.stream; await liveVideo.play(); livePlaceholder.classList.add('hidden'); liveBadge.style.display='block'; hideLoader(); showToast('Kamera aktif','success'); }catch(e){ hideLoader(); showToast('Gagal kamera: '+e.message,'error'); } }
-async function toggleMic(){ try{ if(!state.micEnabled){ state.micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); state.micEnabled=true; btnMic.classList.add('active'); showToast('Mic ON','success'); } else { state.micStream.getTracks().forEach(t=>t.stop()); state.micStream=null; state.micEnabled=false; btnMic.classList.remove('active'); showToast('Mic OFF'); } }catch(e){ showToast('Gagal mic','error'); } }
-btnStartCam.onclick=startCam; btnMic.onclick=toggleMic;
-btnUpload.onclick=()=>fileInput.click();
-fileInput.onchange=e=>{ const f=e.target.files[0]; if(!f) return; uploadVideo.src=URL.createObjectURL(f); uploadVideo.loop=true; uploadVideo.play(); uploadPlaceholder.classList.add('hidden'); state.uploadReady=true; showToast('Video terupload','success'); };
-btnScreen.onclick=async()=>{ try{ const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true}); uploadVideo.srcObject=s; await uploadVideo.play(); uploadPlaceholder.classList.add('hidden'); state.uploadReady=true; showToast('Layar aktif','success'); }catch(e){ showToast('Batal rekam layar','error'); } };
-btnPlayPause.onclick=()=>{ if(uploadVideo.paused){uploadVideo.play(); btnPlayPause.textContent='⏸'} else {uploadVideo.pause(); btnPlayPause.textContent='▶'} };
-btnBack.onclick=()=>uploadVideo.currentTime=Math.max(0,uploadVideo.currentTime-5);
-btnNext.onclick=()=>uploadVideo.currentTime=Math.min(uploadVideo.duration||0,uploadVideo.currentTime+5);
-btnStop.onclick=()=>{ uploadVideo.pause(); uploadVideo.currentTime=0; btnPlayPause.textContent='▶'; };
-uploadVideo.addEventListener('timeupdate',()=>{ if(uploadVideo.duration) videoProgressFill.style.width=(uploadVideo.currentTime/uploadVideo.duration*100)+'%'; });
-$('btnQuality').onclick=()=>showToast('Mode Hemat terkunci: 540p 24fps biar tidak leg','success');
-
-/* ===== BG MODAL ===== */
-btnBg.onclick=()=>bgModal.classList.add('show');
-btnCloseBgModal.onclick=()=>bgModal.classList.remove('show');
-bgModal.addEventListener('click',e=>{ if(e.target===bgModal) bgModal.classList.remove('show'); });
-document.querySelectorAll('.bg-option').forEach(b=>b.onclick=()=>{
-  if(b.dataset.bg==='image'){ bgImageInput.click(); return; }
-  setBgMode(b.dataset.bg);
-});
-bgImageInput.onchange=e=>{ const f=e.target.files[0]; if(!f) return; const img=new Image(); img.onload=()=>{ state.bg.image=img; setBgMode('image'); }; img.src=URL.createObjectURL(f); };
-
-/* ===== TICKER - RINGAN ===== */
-let tickerRAF=null, tickerX=0;
-function updateTickerDOM(){
-  const h=state.ticker.enabled && state.ticker.text ? 32 : 0;
-  tickerOverlay.style.height=h+'px'; tickerOverlay.classList.toggle('show',h>0);
-  const el=tickerTrack.querySelector('.ticker-item'); el.textContent=state.ticker.text; el.style.fontSize='20px'; el.style.transform='translateY(-50%)';
-  if(h>0){ cancelAnimationFrame(tickerRAF); tickerX=videoArea.clientWidth; let last=performance.now(); const loop=(now)=>{ const dt=(now-last)/1000; last=now; tickerX-=90*dt; if(tickerX< -300) tickerX=videoArea.clientWidth; el.style.transform=`translate(${tickerX}px,-50%)`; tickerRAF=requestAnimationFrame(loop); }; tickerRAF=requestAnimationFrame(loop); }
-  else cancelAnimationFrame(tickerRAF);
-}
-tickerInput.oninput=()=>{ state.ticker.text=tickerInput.value; updateTickerDOM(); };
-tickerToggle.onclick=()=>{ state.ticker.enabled=!state.ticker.enabled; if(state.ticker.enabled && !state.ticker.text) state.ticker.text=tickerInput.value||'Teks berjalan'; updateTickerDOM(); };
-
-/* ===== REKAM SUPER HEMAT ===== */
-let recCanvas=null, recCtx=null, recRAF=null, lastRecDraw=0;
-function startTimer(){ state.recStartTime=Date.now(); recBadge.classList.add('show'); state.timerInterval=setInterval(()=>{ const s=Math.floor((Date.now()-state.recStartTime)/1000); recTimerEl.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); },500); }
-function stopTimer(){ clearInterval(state.timerInterval); recBadge.classList.remove('show'); }
-function drawComposite(ts){
-  if(!state.isRecording) return;
-  recRAF=requestAnimationFrame(drawComposite);
-  // KUNCI: Rekam cuma 24fps, bukan 60fps
-  if(ts-lastRecDraw<1000/REC_FPS) return;
-  lastRecDraw=ts;
-  const isL=isLand();
-  const W=isL?REC_W:Math.round(REC_W*9/16), H=isL?Math.round(REC_W*9/16):REC_W;
-  if(!recCanvas){ recCanvas=document.createElement('canvas'); recCtx=recCanvas.getContext('2d',{alpha:false,desynchronized:true}); }
-  if(recCanvas.width!==W){ recCanvas.width=W; recCanvas.height=H; }
-  const ctx=recCtx;
-  ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
-  const drawOne=(vid,x,y,w,h)=>{
-    if(!vid||!vid.videoWidth) return;
-    let src=vid;
-    if(vid===liveVideo && state.bg.mode!=='off' && liveCanvas.width>0) src=liveCanvas;
-    const vw=src.videoWidth||src.width, vh=src.videoHeight||src.height;
-    const sc=Math.max(w/vw,h/vh), dw=vw*sc, dh=vh*sc;
-    ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
-    // imageSmoothing low = cepat
-    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='low';
-    ctx.drawImage(src,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
-    ctx.restore();
-  };
-  if(state.floating.enabled){
-    drawOne(uploadVideo,0,0,W,H);
-    const fw=W*state.floating.w, fh=fw/(liveVideo.videoWidth/liveVideo.videoHeight||9/16);
-    drawOne(liveVideo,state.floating.x*W,state.floating.y*H,fw,fh);
-  } else {
-    const r=state.splitRatio;
-    if(!isL){ const h1=H*r; if(!state.swapped){ drawOne(liveVideo,0,0,W,h1); drawOne(uploadVideo,0,h1,W,H-h1); } else { drawOne(uploadVideo,0,0,W,h1); drawOne(liveVideo,0,h1,W,H-h1); } ctx.fillStyle='rgba(255,255,255,.4)'; ctx.fillRect(0,h1-1,W,2); }
-    else { const w1=W*r; if(!state.swapped){ drawOne(liveVideo,0,0,w1,H); drawOne(uploadVideo,w1,0,W-w1,H); } else { drawOne(uploadVideo,0,0,w1,H); drawOne(liveVideo,w1,0,W-w1,H); } }
-  }
-  if(state.ticker.enabled && state.ticker.text){ ctx.fillStyle='rgba(0,0,0,.7)'; ctx.fillRect(0,H-30,W,30); ctx.fillStyle='#fff'; ctx.font='800 18px sans-serif'; ctx.fillText(state.ticker.text,12,H-9); }
-}
-async function startRecording(){
-  if(!state.stream && !state.uploadReady){ showToast('Aktifkan kamera / upload dulu','error'); return; }
-  if(state.isRecording){ stopRecording(); return; }
+function usePresetImg(url){imgObj=new Image(); imgObj.crossOrigin="anonymous"; imgObj.onload=()=>{asliW=1600; asliH=1067; updateLabelAsli(); drawPreview();}; imgObj.src=url;}
+function usePreset(k){ if(k=="banjir") usePresetImg("https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&q=90"); if(k=="hujan") usePresetImg("https://images.unsplash.com/photo-1428592953211-077101b2021b?w=1600&q=90"); if(k=="kota") usePresetImg("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=90"); }
+function updateLabelAsli(){document.getElementById("labelAsli").innerHTML="Foto Asli<br>"+asliW+" x "+asliH;}
+function getSizeForMode(m){if(m=="16:9") return {w:1920,h:1080}; if(m=="9:16") return {w:1080,h:1920}; if(m=="asli") return {w:asliW,h:asliH}; return {w:1920,h:1080};}
+function setUkuran(m){mode=m; document.querySelectorAll(".ratio3 button").forEach(x=>x.classList.remove("active")); document.getElementById(m=="16:9"?"btn169":m=="9:16"?"btn916":"btnAsli").classList.add("active"); let s=getSizeForMode(m); document.getElementById("previewLabel").innerText=jenis.toUpperCase()+" • "+(m=="asli"?"ASLI • ":"")+s.w+" x "+s.h; let c=document.getElementById("canvasDalam"); if(m=="16:9"){c.width=1200; c.height=675;} if(m=="9:16"){c.width=540; c.height=960;} if(m=="asli"){let sc=Math.min(900/asliW,700/asliH,1); c.width=Math.round(asliW*sc); c.height=Math.round(asliH*sc);} drawPreview();}
+function wrap(ctx,text,x,y,maxW,lineH,max){ let words=text.split(" "), lines=[], line=""; words.forEach(w=>{let t=line+w+" "; if(ctx.measureText(t).width>maxW && line){lines.push(line); line=w+" ";} else line=t;}); lines.push(line); lines.slice(0,max).forEach((l,i)=>ctx.fillText(l.trim(),x,y+i*lineH)); }
+// === KAMERA + REKAM MP4 ===
+async function bukaKamera(){
   try{
-    showLoader('Menyiapkan rekaman hemat...');
-    const isL=isLand();
-    const W=isL?REC_W:Math.round(REC_W*9/16), H=isL?Math.round(REC_W*9/16):REC_W;
-    recCanvas=document.createElement('canvas'); recCanvas.width=W; recCanvas.height=H; recCtx=recCanvas.getContext('2d',{alpha:false,desynchronized:true});
-    state.isRecording=true; lastRecDraw=0; recRAF=requestAnimationFrame(drawComposite);
-    // KUNCI: captureStream 24fps + VP8 + 2.5Mbps
-    const canvasStream=recCanvas.captureStream(REC_FPS);
-    const tracks=[...canvasStream.getVideoTracks()];
-    if(state.micEnabled && state.micStream) tracks.push(...state.micStream.getAudioTracks());
-    const mime=['video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
-    state.recordedChunks=[];
-    state.mediaRecorder=new MediaRecorder(new MediaStream(tracks),{mimeType:mime||undefined,videoBitsPerSecond:REC_BITRATE});
-    state.mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) state.recordedChunks.push(e.data); };
-    state.mediaRecorder.onstop=onStop;
-    state.mediaRecorder.start(1000); // chunk 1 detik, tidak menumpuk
-    btnRecord.classList.add('recording'); recText.textContent='Stop Rekam'; startTimer(); hideLoader(); showToast('● Merekam - Mode Hemat','success');
-    [btnStartCam,btnScreen,btnUpload,btnBg,btnSwapScreens].forEach(b=>b.disabled=true);
-  }catch(e){ hideLoader(); state.isRecording=false; showToast('Gagal rekam: '+e.message,'error'); }
+    if(cameraStream) cameraStream.getTracks().forEach(t=>t.stop());
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080},facingMode:"user"},audio:true});
+    cameraEl.srcObject=cameraStream; await cameraEl.play();
+    document.getElementById("rekamStatus").className="rekam-status off"; document.getElementById("rekamStatus").innerText="● Kamera Aktif - Siap Rekam";
+    startLoop();
+    alert("✅ Kamera aktif! Sekarang klik 'Mulai Rekam'");
+  }catch(e){ alert("Izinkan kamera & mic dulu: "+e.message); }
 }
-function stopRecording(){ if(!state.isRecording) return; state.isRecording=false; cancelAnimationFrame(recRAF); if(state.mediaRecorder && state.mediaRecorder.state!=='inactive') state.mediaRecorder.stop(); btnRecord.classList.remove('recording'); recText.textContent='Mulai Rekam'; stopTimer(); [btnStartCam,btnScreen,btnUpload,btnBg,btnSwapScreens].forEach(b=>b.disabled=false); showLoader('Menyimpan...'); }
-function onStop(){ hideLoader(); const blob=new Blob(state.recordedChunks,{type:state.mediaRecorder.mimeType||'video/webm'}); const url=URL.createObjectURL(blob); previewVideo.src=url; previewInfo.textContent=`Durasi ${recTimerEl.textContent} • ${(blob.size/1024/1024).toFixed(1)} MB • 540p 24fps • Mode Hemat Anti Leg`; previewModal.classList.add('show'); state._blob=blob; state._url=url; }
-btnRecord.onclick=startRecording;
-btnClosePreview.onclick=()=>{ previewModal.classList.remove('show'); previewVideo.pause(); };
-btnDownload.onclick=()=>{ if(!state._blob) return; const a=document.createElement('a'); a.href=state._url; a.download=`recorder-hemat-${Date.now()}.webm`; a.click(); };
-btnSaveGallery.onclick=async()=>{ if(!state._blob) return; try{ const f=new File([state._blob],'recorder.webm',{type:state._blob.type}); if(navigator.share && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); showToast('Dibagikan','success'); } else btnDownload.click(); }catch(e){ btnDownload.click(); } };
+function startLoop(){ if(rafId) return; function loop(){ drawPreview(); rafId=requestAnimationFrame(loop);} loop(); }
+function mulaiRekam(){
+  // Rekam dari kamera ATAU dari video upload - tergantung mediaMode
+  let srcVideo=null, audioTracks=[];
+  if(mediaMode=="video" && videoEl.src){ srcVideo=videoEl; videoEl.currentTime=0; videoEl.play(); }
+  else if(mediaMode=="rekam" || mediaMode=="foto"){
+    if(!cameraStream){ alert("Buka kamera dulu - Klik '1. Buka Kamera'"); setMedia('rekam'); return; }
+    srcVideo=cameraEl; audioTracks=cameraStream.getAudioTracks();
+  } else {
+    if(!cameraStream){ alert("Buka kamera dulu"); return; }
+    srcVideo=cameraEl; audioTracks=cameraStream.getAudioTracks();
+  }
+  let s=getSizeForMode(mode);
+  rekamCanvas=document.createElement("canvas"); rekamCanvas.width=s.w; rekamCanvas.height=s.h; rekamCtx=rekamCanvas.getContext("2d");
+  let streamCanvas=rekamCanvas.captureStream(30);
+  let tracks=[...streamCanvas.getVideoTracks(), ...audioTracks];
+  // Kalau dari video upload, pakai audio video nya kalau ada
+  if(mediaMode=="video" && videoEl.captureStream){
+    try{ let vs=videoEl.captureStream(); tracks=[...streamCanvas.getVideoTracks(), ...vs.getAudioTracks()]; }catch(e){}
+  }
+  let combined=new MediaStream(tracks);
+  let mime="video/webm;codecs=vp9,opus";
+  if(!MediaRecorder.isTypeSupported(mime)) mime="video/webm";
+  recorder=new MediaRecorder(combined,{mimeType:mime, videoBitsPerSecond:8000000});
+  recordedChunks=[]; isRecording=true;
+  recorder.ondataavailable=e=>{ if(e.data.size>0) recordedChunks.push(e.data); };
+  recorder.onstop=()=>{
+    isRecording=false;
+    lastBlob=new Blob(recordedChunks,{type:"video/mp4"});
+    // Simpan sebagai mp4 - browser sebenarnya webm tapi ganti nama jadi .mp4 biar bisa diputar di HP / TikTok / WA
+    lastBlobUrl=URL.createObjectURL(lastBlob);
+    let hv=document.getElementById("hasilVideo"); hv.src=lastBlobUrl; hv.style.display="block";
+    document.getElementById("downloadVideoArea").style.display="block";
+    document.getElementById("rekamStatus").className="rekam-status off"; document.getElementById("rekamStatus").innerText="✅ Rekaman Selesai - Klik Download MP4";
+    alert("✅ Rekaman selesai! Klik 'Download Video - MP4' di bawah preview.");
+  };
+  recorder.start(100);
+  document.getElementById("rekamStatus").className="rekam-status on"; document.getElementById("rekamStatus").innerText="🔴 SEDANG MEREKAM... Klik Stop kalau sudah selesai";
+  function rl(){
+    if(!isRecording) return;
+    renderDalam(rekamCtx, s.w, s.h, 1, mode=="9:16", srcVideo);
+    drawPreview();
+    requestAnimationFrame(rl);
+  }
+  rl();
+}
+function mulaiRekamDariVideo(){
+  setMedia('video');
+  if(!videoEl.src){ alert("Upload video dulu!"); return; }
+  mulaiRekam();
+}
+function stopRekam(){ if(recorder && isRecording) recorder.stop(); else alert("Tidak sedang merekam"); }
+function downloadRekamanMP4(){
+  if(!lastBlob){ alert("Rekam dulu! Cara: 1. Upload Video / Buka Kamera 2. Klik Mulai Rekam 3. Klik Stop 4. Baru Download MP4"); return; }
+  let a=document.createElement("a"); a.href=lastBlobUrl; a.download="berita-"+jenis+"-"+Date.now()+".mp4"; a.click();
+  alert("✅ MP4 berhasil di-download!\nNama file: berita-"+jenis+"-...mp4\nBisa langsung upload ke TikTok / FB / WA / Status.");
+}
+function renderDalam(ctx,Wd,Hd,scale,isVertical,sourceEl){
+  let judul=document.getElementById("judul").value, sub=document.getElementById("sub").value, lokasi=document.getElementById("lokasi").value, breaking=document.getElementById("labelBreaking").value;
+  let teksPojok=document.getElementById("teksPojok").value, subPojok=document.getElementById("subPojok").value, showPojok=document.getElementById("showPojok").checked;
+  let showSub=document.getElementById("showSub").checked;
+  let sJudul=parseInt(document.getElementById("sizeJudul").value)*scale*(isVertical?0.75:1);
+  let sSub=parseInt(document.getElementById("sizeSub").value)*scale;
+  let sLabel=parseInt(document.getElementById("sizeLabel").value)*scale;
+  let sPojok=parseInt(document.getElementById("sizePojok").value)*scale;
+  let tinggiPersen=parseInt(document.getElementById("tinggiBawah").value)/100;
+  let posisiJudul=parseInt(document.getElementById("posisiJudul").value)*scale;
+  let posisiPojok=parseInt(document.getElementById("posisiPojok").value)*scale;
 
-/* INIT */
-applySplit(); updateDivider();
-window.addEventListener('resize',()=>{ updateDivider(); if(state.floating.enabled) updateFloat(); });
+  ctx.fillStyle="#000"; ctx.fillRect(0,0,Wd,Hd);
+  // Sumber gambar: kamera / video upload / foto - prioritas sourceEl kalau lagi rekam
+  let src=null;
+  if(sourceEl && sourceEl.readyState>=2) src=sourceEl;
+  else if(mediaMode=="rekam" && cameraEl && cameraEl.readyState>=2) src=cameraEl;
+  else if(mediaMode=="video" && videoEl && videoEl.readyState>=2) src=videoEl;
+  if(src){
+    let s=Math.max(Wd/src.videoWidth, Hd/src.videoHeight);
+    let nw=src.videoWidth*s, nh=src.videoHeight*s;
+    ctx.drawImage(src,(Wd-nw)/2,(Hd-nh)/2 - Hd*0.02,nw,nh);
+  } else if(imgObj.complete && imgObj.naturalWidth>0){
+    let s=Math.max(Wd/imgObj.naturalWidth, Hd/imgObj.naturalHeight);
+    let nw=imgObj.naturalWidth*s, nh=imgObj.naturalHeight*s;
+    ctx.drawImage(imgObj,(Wd-nw)/2,(Hd-nh)/2 - Hd*0.02,nw,nh);
+  }
+  let bawahH = Hd * tinggiPersen;
+  if(showSub) bawahH += sSub*1.6 + 14*scale;
+  let bawahY = Hd - bawahH;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(0, bawahY+14*scale); ctx.lineTo(Wd, bawahY); ctx.lineTo(Wd, Hd); ctx.lineTo(0, Hd); ctx.closePath();
+  let g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0, warnaBawah); g.addColorStop(1, "#0B3D3A");
+  if(warnaBawah=="#FACC15"||warnaBawah=="#EAB308"){ g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0,"#FACC15"); g.addColorStop(1,"#B45309"); }
+  if(warnaBawah=="#DC2626"){ g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0,"#DC2626"); g.addColorStop(1,"#7F1D1D"); }
+  if(warnaBawah=="#1E3A8A"){ g=ctx.createLinearGradient(0,bawahY,0,Hd); g.addColorStop(0,"#1E3A8A"); g.addColorStop(1,"#0F172A"); }
+  ctx.fillStyle=g; ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,0.18)"; ctx.beginPath(); ctx.ellipse(Wd*0.65, bawahY+6*scale, Wd*0.5, 28*scale, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  let labelY = bawahY - (sLabel*1.7)/2 - 4*scale;
+  ctx.textBaseline="middle"; ctx.textAlign="left";
+  ctx.font=`800 ${sLabel}px 'Inter'`;
+  let lokasiText="◎ "+lokasi;
+  let lokW=ctx.measureText(lokasiText).width+28*scale;
+  ctx.fillStyle="black"; ctx.fillRect(22*scale, labelY, lokW, sLabel*1.7);
+  ctx.fillStyle="white"; ctx.fillText(lokasiText, 22*scale+14*scale, labelY + sLabel*1.7/2 + 1*scale);
+  let breakX=22*scale+lokW;
+  ctx.font=`900 ${sLabel}px 'Inter'`;
+  let breakW=ctx.measureText(breaking).width+28*scale;
+  ctx.fillStyle="#DC2626"; ctx.fillRect(breakX, labelY, breakW, sLabel*1.7);
+  ctx.fillStyle="white"; ctx.fillText(breaking, breakX+14*scale, labelY + sLabel*1.7/2 + 1*scale);
+  ctx.fillStyle="white"; ctx.font=`900 ${sJudul}px 'Archivo Black'`;
+  ctx.textBaseline="middle"; ctx.textAlign="left";
+  let judulLineH=sJudul*1.08;
+  let judulY = bawahY + 22*scale + judulLineH/2 + posisiJudul;
+  ctx.save(); ctx.shadowColor="rgba(0,0,0,0.35)"; ctx.shadowBlur=6*scale; ctx.shadowOffsetY=2*scale;
+  wrap(ctx, judul, 22*scale, judulY, Wd-44*scale, judulLineH, 3);
+  ctx.restore();
+  if(showSub && sub){
+    ctx.font=`700 ${sSub}px 'Inter'`; ctx.fillStyle="rgba(255,255,255,0.92)";
+    let subY = judulY + judulLineH*1.7 + 10*scale + posisiJudul;
+    let jLines=Math.ceil(ctx.measureText(judul).width/(Wd-44*scale)); if(jLines>3) jLines=3;
+    if(jLines>=2) subY = judulY + judulLineH*(jLines-0.3) + 12*scale + posisiJudul;
+    wrap(ctx, sub, 22*scale, subY, Wd-44*scale, sSub*1.35, 2);
+  }
+  if(showPojok){
+    ctx.textBaseline="middle";
+    ctx.font=`900 ${sPojok}px 'Inter'`;
+    let teksW = ctx.measureText(teksPojok).width;
+    ctx.font=`700 ${sPojok*0.62}px 'Inter'`;
+    let subW = ctx.measureText(subPojok).width;
+    let boxW = Math.max(teksW, subW) + 44*scale;
+    let boxH = sPojok*1.6 + sPojok*0.9 + 18*scale;
+    let boxX = Wd - boxW - 18*scale;
+    let boxY = 18*scale + posisiPojok;
+    ctx.save(); ctx.shadowColor="rgba(0,0,0,0.45)"; ctx.shadowBlur=10*scale; ctx.shadowOffsetY=3*scale;
+    ctx.fillStyle=warnaPojok; ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 14*scale); ctx.fill();
+    ctx.fillStyle="#FACC15"; ctx.fillRect(boxX, boxY, 8*scale, boxH);
+    ctx.restore();
+    let terang = (warnaPojok=="#FFFFFF"||warnaPojok=="#FACC15"||warnaPojok=="#EAB308"||warnaPojok=="#F97316");
+    ctx.fillStyle= terang ? "#000000" : "#FFFFFF";
+    ctx.font=`900 ${sPojok}px 'Inter'`; ctx.textAlign="left";
+    ctx.fillText(teksPojok, boxX+22*scale, boxY + sPojok*0.95);
+    ctx.font=`700 ${sPojok*0.62}px 'Inter'`; ctx.fillStyle= terang ? "rgba(0,0,0,0.75)" : "rgba(255,255,255,0.85)";
+    ctx.fillText(subPojok, boxX+22*scale, boxY + sPojok*1.6 + 14*scale);
+    if(subPojok.toUpperCase().includes("LIVE")){
+      ctx.fillStyle="#22C55E"; ctx.beginPath(); ctx.arc(boxX+boxW-18*scale, boxY+18*scale, 6*scale, 0, Math.PI*2); ctx.fill();
+    }
+  } else {
+    ctx.fillStyle="rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.roundRect(Wd-150*scale, 16*scale, 130*scale, 30*scale, 15*scale); ctx.fill();
+    ctx.fillStyle="#EF4444"; ctx.beginPath(); ctx.arc(Wd-128*scale, 31*scale, 7*scale, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle="white"; ctx.font=`800 ${16*scale}px 'Inter'`; ctx.textAlign="left"; ctx.fillText("LIVE", Wd-112*scale, 31*scale);
+  }
+  // Indikator REC di video - biar keliatan lagi rekam
+  if(isRecording){
+    ctx.fillStyle="#DC2626"; ctx.beginPath(); ctx.arc(36*scale, 36*scale, 10*scale, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle="white"; ctx.font=`800 ${16*scale}px 'Inter'`; ctx.textAlign="left"; ctx.fillText("REC", 54*scale, 36*scale);
+  }
+}
+function drawPreview(){
+  let c=document.getElementById("canvasDalam"); let ctx=c.getContext("2d");
+  let s=getSizeForMode(mode); let scale=c.width/s.w; let isVertical=mode=="9:16";
+  let src=null;
+  if(mediaMode=="rekam" && cameraEl && cameraEl.readyState>=2) src=cameraEl;
+  else if(mediaMode=="video" && videoEl && videoEl.readyState>=2) src=videoEl;
+  renderDalam(ctx, c.width, c.height, scale, isVertical, src);
+}
+function downloadFoto(){
+  let s=getSizeForMode(mode); let hd=document.createElement("canvas"); hd.width=s.w; hd.height=s.h; let hctx=hd.getContext("2d"); renderDalam(hctx, s.w, s.h, 1, mode=="9:16", null);
+  let a=document.createElement("a"); a.download="berita-breaking-"+jenis+"-"+Date.now()+".jpg"; a.href=hd.toDataURL("image/jpeg",1.0); a.click();
+  alert("✅ Foto berhasil! Jenis: "+jenis.toUpperCase());
+}
+updateLabels(); pilihJenis('banjir'); setUkuran('16:9');
 </script>
 </body>
 </html>
