@@ -1,1 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Converter - AUTO Barcode 2+ Ke TAP 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#eef2f5;padding:12px 0 24px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.app-wrapper{width:100%;max-width:210mm;margin:0 auto;padding:0 8px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:white;border-radius:20px;margin-bottom:12px}
+.logo{height:32px}.app-title{font-size:.85rem;font-weight:600;color:#2c3e4f}
+.auto-box{background:#fff7ed;border:2px solid #f97316;border-radius:16px;padding:12px;margin-bottom:12px}
+.auto-box h3{color:#9a3412;font-size:14px}.auto-box p{color:#7c2d12;font-size:12px;line-height:1.6;margin-top:4px}
+.auto-box b{color:#C62828}
+.tabs{display:flex;gap:6px;background:white;padding:6px;border-radius:40px;margin-bottom:12px}
+.tab{flex:1;padding:8px 12px;font-size:.75rem;font-weight:600;color:#6c7a8e;background:transparent;border:none;cursor:pointer;border-radius:30px}
+.tab.active{background:#C62828;color:white}
+.tab.auto.active{background:#f97316}
+.panel{background:white;border-radius:20px;padding:12px;margin-bottom:16px;display:none}
+.panel.active{display:block}
+.upload-box{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:14px;text-align:center;cursor:pointer;margin-bottom:12px}
+.upload-box:hover{border-color:#C62828;background:#fff5f5}
+.upload-text{font-size:.7rem;color:#475569}
+.file-info{font-size:.65rem;color:#5b6e8c;background:#f1f5f9;padding:5px 10px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.button-group{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.btn{padding:8px 14px;border-radius:30px;font-weight:600;font-size:.7rem;border:none;cursor:pointer;display:inline-flex;gap:6px}
+.btn-primary{background:#C62828;color:white}.btn-secondary{background:#e2e8f0;color:#334155}.btn-green{background:#16a34a;color:white}.btn-orange{background:#f97316;color:white}.btn:disabled{opacity:.5}
+.preview-area{width:100%;display:flex;flex-direction:column;gap:16px}
+.empty-preview{text-align:center;padding:30px 20px;color:#94a3b8;background:#f8fafc;border-radius:20px;font-size:.75rem;width:100%}
+.a4-page{width:100%;max-width:210mm;background:white;box-shadow:0 4px 12px rgba(0,0,0,.1);border-radius:4px;margin:0 auto;position:relative}
+.page-label{position:absolute;top:6px;left:10px;background:#1e293b;color:white;font-size:10px;padding:3px 8px;border-radius:12px;z-index:5}
+.grid-3x3{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;padding:6mm;padding-top:9mm;aspect-ratio:210/297;width:100%}
+.grid-custom{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6mm;padding-top:9mm;width:100%;align-items:start}
+.photo-card{border:3px solid #000;background:#fefefe;display:flex;justify-content:center;align-items:center;overflow:hidden;position:relative}
+.grid-3x3 .photo-card{min-height:0}.grid-3x3 .photo-card img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.grid-custom .photo-card{flex-direction:column}.grid-custom .photo-card img{width:100%;height:auto;display:block;object-fit:contain}
+.empty-cell{background:#f8fafc;border:3px solid #000;display:flex;align-items:center;justify-content:center;color:#64748b}
+.del-btn{position:absolute;top:4px;right:4px;background:#C62828;color:white;border:none;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:12px;z-index:3}
+.num-badge{position:absolute;top:4px;left:4px;background:#1e293b;color:white;font-size:10px;padding:2px 7px;border-radius:12px;z-index:3}
+.barcode-badge{position:absolute;bottom:4px;left:4px;background:#f97316;color:white;font-size:10px;padding:2px 7px;border-radius:12px;z-index:3;font-weight:700}
+.barcode-badge.satu{background:#16a34a}.barcode-badge.banyak{background:#C62828}
+.hasil-box{background:white;border-radius:16px;padding:12px;margin-bottom:12px;display:none}
+.hasil-box.show{display:block}
+.hasil-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.hasil-item{flex:1;min-width:100px;background:#f8fafc;border-radius:12px;padding:10px;text-align:center}
+.hasil-item b{font-size:20px;display:block}.hasil-item span{font-size:11px;color:#64748b}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:white;padding:8px 16px;border-radius:40px;font-size:.75rem;z-index:1000;opacity:0;visibility:hidden;transition:.2s}
+.toast.show{opacity:1;visibility:visible}
+.loader{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,.95);display:flex;justify-content:center;align-items:center;flex-direction:column;gap:10px;z-index:2000;visibility:hidden;opacity:0}
+.loader.active{visibility:visible;opacity:1}
+.spinner{width:32px;height:32px;border:3px solid #e2e8f0;border-top:3px solid #C62828;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){.grid-3x3,.grid-custom{gap:3px;padding:3mm;padding-top:8mm}.btn{padding:6px 10px;font-size:.65rem}}
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+<div class="top-bar"><span class="app-title">Convert Tools PDS KUPANG</span><img src="https://z-cdn-media.chatglm.cn/files/a0b674d0-3b9b-4d8b-a3a5-4d06cbbe2a88.png?auth_key=1870195860-833d93a4889b4ef49c52d0c4e3a13a73-0-dfae0851ee06920b914c96e9fc3fc540" alt="Polytron" class="logo"></div>
 
+<div class="auto-box">
+<h3>🤖 AUTO DETEKSI BARCODE - 2 / 3 / Lebih → OTOMATIS TAP 2</h3>
+<p>Upload aja, gak perlu pilih TAP lagi. Sistem hitung barcode / QR di tiap label.<br>
+<b>1 barcode → TAP 1 (9 per halaman)</b> • <b>2, 3, 4 barcode → TAP 2 (3 per halaman)</b> • Contoh file lu: <b>2x NO PART + 2x QR → AUTO TAP 2</b></p>
+<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:#7c2d12"><input type="checkbox" id="autoMode" checked style="width:16px;height:16px"> <b>AUTO AKTIF</b> - Kalau dimatikan, balik manual TAP 1 / TAP 2</label>
+</div>
+
+<div class="hasil-box" id="hasilBox">
+<h4 style="font-size:13px">📊 Hasil Deteksi Otomatis</h4>
+<div class="hasil-row">
+<div class="hasil-item"><b id="totalLabel">0</b><span>Total Label</span></div>
+<div class="hasil-item"><b id="totalTap1" style="color:#16a34a">0</b><span>Masuk TAP 1 (1 barcode)</span></div>
+<div class="hasil-item"><b id="totalTap2" style="color:#C62828">0</b><span>Masuk TAP 2 (2+ barcode)</span></div>
+</div>
+<p id="hasilDetail" style="font-size:12px;color:#475569;margin-top:8px;line-height:1.6"></p>
+</div>
+
+<div class="tabs">
+<button class="tab auto active" data-tab="auto">🤖 AUTO (Rekomendasi)</button>
+<button class="tab" data-tab="tab1">TAP 1 (Manual)</button>
+<button class="tab" data-tab="tab2">TAP 2 (Manual)</button>
+</div>
+
+<div id="panelAuto" class="panel active">
+<div class="upload-box" id="uploadBoxAuto"><div style="font-size:24px">📂</div><div class="upload-text">Upload Gambar / PDF - Banyak Sekaligus - Auto Pisah TAP 1 & TAP 2</div><input type="file" id="fileAuto" multiple accept="image/*,application/pdf" style="display:none"></div>
+<div id="infoAuto" class="file-info" style="display:none"></div>
+<div class="button-group"><button id="downloadAutoBtn" class="btn btn-orange" disabled>📄 Download PDF AUTO (TAP 1 + TAP 2)</button><button id="downloadTap1Btn" class="btn btn-primary" disabled>📄 Download TAP 1 Saja</button><button id="downloadTap2Btn" class="btn btn-primary" disabled>📄 Download TAP 2 Saja</button><button id="resetAutoBtn" class="btn btn-secondary" disabled>🗑️ Reset</button><button id="tambahAutoBtn" class="btn btn-green">➕ Tambah Foto</button></div>
+<small style="color:#64748b;font-size:11px;display:block;margin-top:6px">Download AUTO = 1 file PDF isinya: halaman TAP 1 dulu, terus halaman TAP 2. Tinggal print langsung.</small>
+</div>
+
+<div id="panel1" class="panel">
+<div class="upload-box" id="uploadBoxGrid"><div style="font-size:24px">📂</div><div class="upload-text">Upload Gambar / PDF - Manual TAP 1</div><input type="file" id="fileGrid" multiple accept="image/*,application/pdf" style="display:none"></div>
+<div id="infoGrid" class="file-info" style="display:none"></div>
+<div class="button-group"><button id="downloadGridBtn" class="btn btn-primary" disabled>📄 Download PDF TAP 1</button><button id="resetGridBtn" class="btn btn-secondary" disabled>🗑️ Reset</button></div>
+</div>
+
+<div id="panel2" class="panel">
+<div class="upload-box" id="uploadBoxPhoto"><div style="font-size:24px">📂</div><div class="upload-text">Upload Gambar / PDF - Manual TAP 2</div><input type="file" id="filePhoto" multiple accept="image/*,application/pdf" style="display:none"></div>
+<div id="infoPhoto" class="file-info" style="display:none"></div>
+<div class="button-group"><button id="downloadPhotoBtn" class="btn btn-primary" disabled>📄 Download PDF TAP 2</button><button id="resetPhotoBtn" class="btn btn-secondary" disabled>🗑️ Reset</button></div>
+</div>
+
+<div id="previewContainer" class="preview-area"><div class="empty-preview">📄 Belum ada data<br>Upload file lu yang <b>2 barcode</b> tadi, nanti otomatis masuk TAP 2. By Om Berlin</div></div>
+</div>
+<div id="toast" class="toast"></div>
+<div id="loader" class="loader"><div class="spinner"></div><div>Memproses...</div></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+// Data: setiap item = {src, w, h, barcodeCount, noPartCount, name, target: 'tap1'|'tap2'}
+let allItems=[], imagesGrid=[], imagesPhoto=[];
+let activeTab='auto';
+const previewDiv=document.getElementById('previewContainer'), emptyState=document.querySelector('.empty-preview'), toast=document.getElementById('toast'), loader=document.getElementById('loader');
+const tabBtns=document.querySelectorAll('.tab');
+
+function showToast(m,e=false){ toast.textContent=m; toast.classList.add('show'); toast.style.background=e?'#b91c1c':'#1e293b'; setTimeout(()=>toast.classList.remove('show'),3000); }
+function setLoader(s,t='Memproses...'){ if(s){ loader.querySelector('div:last-child').innerText=t; loader.classList.add('active'); } else loader.classList.remove('active'); }
+function getImageInfo(src){ return new Promise(res=>{ let im=new Image(); im.onload=()=>res({w:im.naturalWidth,h:im.naturalHeight}); im.onerror=()=>res({w:1000,h:1000}); im.src=src; }); }
+
+// === DETEKSI BARCODE UNTUK FOTO / GAMBAR ===
+async function countBarcodeInImage(dataUrl){
+  let count=0, method='';
+  // 1. Coba BarcodeDetector (Chrome Android / PC) - paling akurat untuk QR
+  try{
+    if('BarcodeDetector' in window){
+      const detector=new BarcodeDetector({formats:['qr_code','code_128','code_39','ean_13','ean_8']});
+      const img=new Image(); await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; img.src=dataUrl; });
+      const codes=await detector.detect(img);
+      if(codes && codes.length>0){ count=codes.length; method='BarcodeDetector: '+count+' QR'; return {count,method}; }
+    }
+  }catch(e){}
+  // 2. Fallback: rasio tinggi / lebar - label panjang (2 barcode) pasti tinggi
+  const info=await getImageInfo(dataUrl);
+  const ratio=info.h/info.w;
+  // Contoh file lu: 226 x 621 = rasio 2.74 -> pasti TAP 2
+  // Label normal 1 barcode: rasio sekitar 1.0 - 1.4
+  // Label 2 barcode: rasio > 1.8, 3 barcode > 2.5
+  if(ratio>=2.4){ count=3; method='Rasio tinggi '+ratio.toFixed(2)+' (perkiraan 3 barcode)'; }
+  else if(ratio>=1.8){ count=2; method='Rasio tinggi '+ratio.toFixed(2)+' (perkiraan 2 barcode)'; }
+  else { count=1; method='Rasio '+ratio.toFixed(2)+' (1 barcode)'; }
+  return {count,method, ratio};
+}
+// === DETEKSI BARCODE UNTUK PDF - hitung NO PART + teks + gambar QR ===
+async function pdfToItems(file){
+  const buf=await file.arrayBuffer();
+  const pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;
+  let out=[];
+  for(let i=1;i<=pdfDoc.numPages;i++){
+    const page=await pdfDoc.getPage(i);
+    // Hitung NO PART dari teks PDF - ini paling akurat untuk file lu
+    const txt=await page.getTextContent();
+    const fullText=txt.items.map(it=>it.str).join(' ');
+    const noPartMatches=(fullText.match(/NO\s*PART/gi)||[]).length;
+    const qrTextMatches=(fullText.match(/XV-|QR|BARCODE/gi)||[]).length;
+    // Hitung gambar di halaman (QR biasanya jadi image)
+    const imgs=page.getImages ? page.getImages() : [];
+    // Render jadi gambar
+    const vp=page.getViewport({scale:2.8});
+    const cv=document.createElement('canvas'); const ctx=cv.getContext('2d');
+    cv.width=vp.width; cv.height=vp.height; ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+    await page.render({canvasContext:ctx,viewport:vp,intent:'print'}).promise;
+    const dataUrl=cv.toDataURL('image/jpeg',0.95);
+    // Tentukan jumlah barcode: prioritas NO PART, kalau 0 pakai deteksi gambar
+    let barcodeCount=noPartMatches;
+    let method='PDF teks NO PART = '+noPartMatches;
+    if(barcodeCount===0){
+      // PDF tanpa teks (scan) -> pakai deteksi gambar / rasio
+      const det=await countBarcodeInImage(dataUrl);
+      barcodeCount=det.count; method='PDF scan: '+det.method;
+    }
+    // Kalau ada 2 gambar QR tapi NO PART cuma 1, ambil yang lebih besar (file lu: 4 image tapi 2 QR)
+    // Kita anggap image count / 2 = QR count kalau lebih besar
+    const qrFromImages=Math.floor(imgs.length/2);
+    if(qrFromImages>barcodeCount && qrFromImages<=6){ barcodeCount=qrFromImages; method+=' + Gambar QR = '+qrFromImages; }
+    const info=await getImageInfo(dataUrl);
+    out.push({src:dataUrl,w:info.w,h:info.h,barcodeCount, noPartCount:noPartMatches, name:file.name+' - hal '+i, method, target: barcodeCount>=2?'tap2':'tap1'});
+  }
+  return out;
+}
+async function processFilesAuto(files){
+  let items=[];
+  for(const f of files){
+    if(f.type==='application/pdf'){
+      const pdfItems=await pdfToItems(f);
+      items.push(...pdfItems);
+    } else if(f.type.startsWith('image/')){
+      const reader=new FileReader(); const dataUrl=await new Promise((res,rej)=>{ reader.onload=e=>res(e.target.result); reader.onerror=rej; reader.readAsDataURL(f); });
+      const det=await countBarcodeInImage(dataUrl);
+      const info=await getImageInfo(dataUrl);
+      items.push({src:dataUrl,w:info.w,h:info.h,barcodeCount:det.count,noPartCount:0,name:f.name,method:det.method,target:det.count>=2?'tap2':'tap1'});
+    }
+  }
+  return items;
+}
+function updateHasil(){
+  const tap1=allItems.filter(x=>x.target==='tap1').length;
+  const tap2=allItems.filter(x=>x.target==='tap2').length;
+  document.getElementById('hasilBox').classList.toggle('show', allItems.length>0);
+  document.getElementById('totalLabel').textContent=allItems.length;
+  document.getElementById('totalTap1').textContent=tap1;
+  document.getElementById('totalTap2').textContent=tap2;
+  let detail=allItems.map((it,i)=>`#${i+1} <b>${it.name}</b> → <b>${it.barcodeCount} barcode</b> → <b style="color:${it.target==='tap2'?'#C62828':'#16a34a'}">${it.target==='tap2'?'TAP 2 (Label Panjang)':'TAP 1 (Normal)'}</b> <span style="color:#94a3b8">(${it.method})</span>`).join('<br>');
+  document.getElementById('hasilDetail').innerHTML=detail;
+}
+function renderPreview(){
+  previewDiv.innerHTML='';
+  if(activeTab==='auto'){
+    if(!allItems.length){ previewDiv.appendChild(emptyState); emptyState.style.display='block'; return; }
+    emptyState.style.display='none';
+    // Tampilkan TAP 1 dulu (9 per halaman), terus TAP 2 (3 per halaman)
+    const tap1Items=allItems.filter(x=>x.target==='tap1');
+    const tap2Items=allItems.filter(x=>x.target==='tap2');
+    // TAP 1 pages
+    for(let i=0;i<tap1Items.length;i+=9){
+      const page=document.createElement('div'); page.className='a4-page';
+      const lbl=document.createElement('div'); lbl.className='page-label'; lbl.textContent='TAP 1 - Label Normal - 9 per halaman'; page.appendChild(lbl);
+      const grid=document.createElement('div'); grid.className='grid-3x3';
+      tap1Items.slice(i,i+9).forEach((it,idx)=>{
+        const globalIdx=allItems.indexOf(it);
+        const box=document.createElement('div'); box.className='photo-card';
+        box.innerHTML=`<span class="num-badge">#${globalIdx+1}</span><button class="del-btn" onclick="hapusSatu(${globalIdx})">✕</button><span class="barcode-badge satu">📷 ${it.barcodeCount} barcode</span>`;
+        const img=document.createElement('img'); img.src=it.src; box.appendChild(img); grid.appendChild(box);
+      });
+      for(let r=0;r<9-tap1Items.slice(i,i+9).length;r++){ const e=document.createElement('div'); e.className='photo-card empty-cell'; e.innerHTML='—'; grid.appendChild(e); }
+      page.appendChild(grid); previewDiv.appendChild(page);
+    }
+    // TAP 2 pages
+    for(let i=0;i<tap2Items.length;i+=3){
+      const page=document.createElement('div'); page.className='a4-page';
+      const lbl=document.createElement('div'); lbl.className='page-label'; lbl.style.background='#C62828'; lbl.textContent='TAP 2 - Label Panjang (2+ Barcode) - 3 per halaman'; page.appendChild(lbl);
+      const grid=document.createElement('div'); grid.className='grid-custom';
+      tap2Items.slice(i,i+3).forEach(it=>{
+        const globalIdx=allItems.indexOf(it);
+        const box=document.createElement('div'); box.className='photo-card';
+        box.innerHTML=`<span class="num-badge">#${globalIdx+1}</span><button class="del-btn" onclick="hapusSatu(${globalIdx})">✕</button><span class="barcode-badge banyak">📷 ${it.barcodeCount} barcode → TAP 2</span>`;
+        const img=document.createElement('img'); img.src=it.src; box.appendChild(img); grid.appendChild(box);
+      });
+      for(let r=0;r<3-tap2Items.slice(i,i+3).length;r++){ const e=document.createElement('div'); e.className='photo-card empty-cell'; e.innerHTML='∅'; grid.appendChild(e); }
+      page.appendChild(grid); previewDiv.appendChild(page);
+    }
+    return;
+  }
+  // Manual TAP 1 / TAP 2
+  const images=(activeTab==='grid')?imagesGrid:imagesPhoto;
+  if(!images.length){ previewDiv.appendChild(emptyState); emptyState.style.display='block'; return; }
+  emptyState.style.display='none';
+  const perPage=activeTab==='grid'?9:3;
+  for(let i=0;i<images.length;i+=perPage){
+    const page=document.createElement('div'); page.className='a4-page';
+    const grid=document.createElement('div'); grid.className=activeTab==='grid'?'grid-3x3':'grid-custom';
+    images.slice(i,i+perPage).forEach(src=>{ const box=document.createElement('div'); box.className='photo-card'; const img=document.createElement('img'); img.src=src; box.appendChild(img); grid.appendChild(box); });
+    for(let r=0;r<perPage-images.slice(i,i+perPage).length;r++){ const e=document.createElement('div'); e.className='photo-card empty-cell'; e.innerHTML='—'; grid.appendChild(e); }
+    page.appendChild(grid); previewDiv.appendChild(page);
+  }
+}
+function hapusSatu(idx){ if(!confirm('Hapus label #'+(idx+1)+'?')) return; allItems.splice(idx,1); updateHasil(); renderPreview(); updateButtons(); }
+function updateButtons(){
+  const has=allItems.length>0;
+  document.getElementById('downloadAutoBtn').disabled=!has;
+  document.getElementById('downloadTap1Btn').disabled=!allItems.some(x=>x.target==='tap1');
+  document.getElementById('downloadTap2Btn').disabled=!allItems.some(x=>x.target==='tap2');
+  document.getElementById('resetAutoBtn').disabled=!has;
+}
+async function handleAutoUpload(files,tambah=false){
+  if(!files.length) return;
+  setLoader(true,'Mendeteksi barcode... Menghitung NO PART & QR...');
+  try{
+    const items=await processFilesAuto(files);
+    if(!items.length) throw new Error('Tidak ada gambar valid');
+    if(tambah) allItems.push(...items); else allItems=items;
+    // Kalau AUTO dimatikan, semua masuk TAP 1 manual - tapi tetap tampilkan hasil deteksi
+    const autoOn=document.getElementById('autoMode').checked;
+    if(!autoOn){ allItems.forEach(it=>it.target='tap1'); }
+    updateHasil(); renderPreview(); updateButtons();
+    const tap2Count=allItems.filter(x=>x.target==='tap2').length;
+    const tap1Count=allItems.filter(x=>x.target==='tap1').length;
+    showToast(`✅ ${items.length} label: ${tap1Count} masuk TAP 1, ${tap2Count} masuk TAP 2 (2+ barcode)`);
+    document.getElementById('infoAuto').textContent=`📁 ${files.length} file → ${allItems.length} label terdeteksi`; document.getElementById('infoAuto').style.display='inline-block';
+  }catch(e){ showToast('❌ '+e.message,true); } finally{ setLoader(false); }
+}
+// Manual - tetap pakai cara lama
+async function handleManualUpload(files,tab){
+  if(!files.length) return; setLoader(true,'Memproses...');
+  try{
+    let res=[];
+    for(const f of files){
+      if(f.type==='application/pdf'){
+        const buf=await f.arrayBuffer(); const pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;
+        for(let i=1;i<=pdfDoc.numPages;i++){ const p=await pdfDoc.getPage(i); const vp=p.getViewport({scale:2.8}); const cv=document.createElement('canvas'); const ctx=cv.getContext('2d'); cv.width=vp.width; cv.height=vp.height; ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); await p.render({canvasContext:ctx,viewport:vp}).promise; res.push(cv.toDataURL('image/jpeg',0.95)); }
+      } else { const r=new FileReader(); res.push(await new Promise((a,b)=>{ r.onload=e=>a(e.target.result); r.onerror=b; r.readAsDataURL(f); })); }
+    }
+    if(tab==='grid'){ imagesGrid=res; document.getElementById('downloadGridBtn').disabled=false; document.getElementById('resetGridBtn').disabled=false; }
+    else { imagesPhoto=res; document.getElementById('downloadPhotoBtn').disabled=false; document.getElementById('resetPhotoBtn').disabled=false; }
+    renderPreview(); showToast(`✅ ${res.length} gambar siap`);
+  }catch(e){ showToast('❌ '+e.message,true); } finally{ setLoader(false); }
+}
+async function generatePDFAuto(mode='all'){
+  let itemsToPrint=[];
+  if(mode==='tap1') itemsToPrint=allItems.filter(x=>x.target==='tap1');
+  else if(mode==='tap2') itemsToPrint=allItems.filter(x=>x.target==='tap2');
+  else itemsToPrint=[...allItems.filter(x=>x.target==='tap1'), ...allItems.filter(x=>x.target==='tap2')];
+  if(!itemsToPrint.length){ showToast('Tidak ada data',true); return; }
+  setLoader(true,'Membuat PDF AUTO...');
+  try{
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF('p','mm','a4'); const PW=210, PH=297;
+    let first=true;
+    // TAP 1 dulu
+    const tap1=itemsToPrint.filter(x=>x.target==='tap1');
+    const tap2=itemsToPrint.filter(x=>x.target==='tap2');
+    // Fungsi gambar TAP 1
+    const drawTap1=(list)=>{
+      for(let p=0;p<list.length;p+=9){
+        if(!first) pdf.addPage(); first=false;
+        const pageItems=list.slice(p,p+9);
+        const margin=6, gap=2, cellW=(PW-margin*2-gap*2)/3, cellH=(PH-margin*2-gap*2)/3;
+        pageItems.forEach((it,idx)=>{
+          const col=idx%3, row=Math.floor(idx/3), x=margin+col*(cellW+gap), y=margin+row*(cellH+gap);
+          pdf.setDrawColor(0,0,0); pdf.setLineWidth(0.8); pdf.rect(x,y,cellW,cellH);
+          const sc=Math.min((cellW-1)/it.w,(cellH-1)/it.h); const dw=it.w*sc, dh=it.h*sc;
+          pdf.addImage(it.src,'JPEG',x+(cellW-dw)/2,y+(cellH-dh)/2,dw,dh,undefined,'FAST');
+        });
+      }
+    };
+    const drawTap2=(list)=>{
+      for(let p=0;p<list.length;p+=3){
+        if(!first) pdf.addPage(); first=false;
+        const pageItems=list.slice(p,p+3);
+        const margin=6, gap=2, cellW=PW-margin*2, cellH=(PH-margin*2-gap*2)/3;
+        pageItems.forEach((it,idx)=>{
+          const y=margin+idx*(cellH+gap);
+          pdf.setDrawColor(0,0,0); pdf.setLineWidth(0.8); pdf.rect(margin,y,cellW,cellH);
+          const sc=Math.min((cellW-1)/it.w,(cellH-1)/it.h); const dw=it.w*sc, dh=it.h*sc;
+          pdf.addImage(it.src,'JPEG',margin+(cellW-dw)/2,y+(cellH-dh)/2,dw,dh,undefined,'FAST');
+        });
+      }
+    };
+    if(mode==='all'){ drawTap1(tap1); drawTap2(tap2); }
+    else if(mode==='tap1'){ drawTap1(tap1); }
+    else { drawTap2(tap2); }
+    const date=new Date().toISOString().slice(0,10);
+    pdf.save(`Label_Auto_TAP1+TAP2_${date}.pdf`);
+    showToast('✅ PDF AUTO berhasil! TAP 1 + TAP 2 jadi 1 file');
+  }catch(e){ showToast('Gagal: '+e.message,true); } finally{ setLoader(false); }
+}
+async function generatePDFManual(tab){
+  const images=tab==='grid'?imagesGrid:imagesPhoto; if(!images.length) return;
+  setLoader(true,'Membuat PDF...');
+  try{
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF('p','mm','a4'); const PW=210, PH=297;
+    const perPage=tab==='grid'?9:3;
+    let first=true;
+    for(let p=0;p<images.length;p+=perPage){
+      if(!first) pdf.addPage(); first=false;
+      const pageImgs=images.slice(p,p+perPage);
+      if(tab==='grid'){
+        const margin=6,gap=2,cellW=(PW-margin*2-gap*2)/3,cellH=(PH-margin*2-gap*2)/3;
+        // Untuk manual kita tidak tahu ukuran asli, pakai contain kasar - gambar tetap masuk kotak
+        pageImgs.forEach((src,idx)=>{ const col=idx%3,row=Math.floor(idx/3),x=margin+col*(cellW+gap),y=margin+row*(cellH+gap); pdf.setDrawColor(0,0,0); pdf.setLineWidth(0.8); pdf.rect(x,y,cellW,cellH); pdf.addImage(src,'JPEG',x+1,y+1,cellW-2,cellH-2,undefined,'FAST'); });
+      } else {
+        const margin=6,gap=2,cellW=PW-margin*2,cellH=(PH-margin*2-gap*2)/3;
+        pageImgs.forEach((src,idx)=>{ const y=margin+idx*(cellH+gap); pdf.setDrawColor(0,0,0); pdf.setLineWidth(0.8); pdf.rect(margin,y,cellW,cellH); pdf.addImage(src,'JPEG',margin+1,y+1,cellW-2,cellH-2,undefined,'FAST'); });
+      }
+    }
+    pdf.save(`Label_${tab==='grid'?'TAP1':'TAP2'}_${new Date().toISOString().slice(0,10)}.pdf`);
+    showToast('✅ PDF berhasil');
+  }catch(e){ showToast('Gagal '+e.message,true); } finally{ setLoader(false); }
+}
+document.getElementById('uploadBoxAuto').addEventListener('click',()=>document.getElementById('fileAuto').click());
+document.getElementById('fileAuto').addEventListener('change',e=>{ if(e.target.files.length) handleAutoUpload([...e.target.files],false); e.target.value=''; });
+document.getElementById('tambahAutoBtn').addEventListener('click',()=>{ let inp=document.createElement('input'); inp.type='file'; inp.multiple=true; inp.accept='image/*,application/pdf'; inp.onchange=e=>handleAutoUpload([...e.target.files],true); inp.click(); });
+document.getElementById('downloadAutoBtn').addEventListener('click',()=>generatePDFAuto('all'));
+document.getElementById('downloadTap1Btn').addEventListener('click',()=>generatePDFAuto('tap1'));
+document.getElementById('downloadTap2Btn').addEventListener('click',()=>generatePDFAuto('tap2'));
+document.getElementById('resetAutoBtn').addEventListener('click',()=>{ if(!confirm('Hapus semua?')) return; allItems=[]; updateHasil(); renderPreview(); updateButtons(); showToast('Direset'); });
+document.getElementById('uploadBoxGrid').addEventListener('click',()=>document.getElementById('fileGrid').click());
+document.getElementById('fileGrid').addEventListener('change',e=>{ if(e.target.files.length) handleManualUpload([...e.target.files],'grid'); e.target.value=''; });
+document.getElementById('uploadBoxPhoto').addEventListener('click',()=>document.getElementById('filePhoto').click());
+document.getElementById('filePhoto').addEventListener('change',e=>{ if(e.target.files.length) handleManualUpload([...e.target.files],'photo'); e.target.value=''; });
+document.getElementById('downloadGridBtn').addEventListener('click',()=>generatePDFManual('grid'));
+document.getElementById('downloadPhotoBtn').addEventListener('click',()=>generatePDFManual('photo'));
+document.getElementById('resetGridBtn').addEventListener('click',()=>{ imagesGrid=[]; renderPreview(); });
+document.getElementById('resetPhotoBtn').addEventListener('click',()=>{ imagesPhoto=[]; renderPreview(); });
+document.getElementById('autoMode').addEventListener('change',e=>{ if(!e.target.checked){ allItems.forEach(it=>it.target='tap1'); showToast('AUTO OFF - Semua masuk TAP 1'); } else { showToast('AUTO ON - Upload ulang untuk deteksi ulang'); } updateHasil(); renderPreview(); updateButtons(); });
+function switchTab(tabId){
+  if(tabId==='auto'){ activeTab='auto'; document.getElementById('panelAuto').classList.add('active'); document.getElementById('panel1').classList.remove('active'); document.getElementById('panel2').classList.remove('active'); }
+  else if(tabId==='tab1'){ activeTab='grid'; document.getElementById('panelAuto').classList.remove('active'); document.getElementById('panel1').classList.add('active'); document.getElementById('panel2').classList.remove('active'); }
+  else { activeTab='photo'; document.getElementById('panelAuto').classList.remove('active'); document.getElementById('panel1').classList.remove('active'); document.getElementById('panel2').classList.add('active'); }
+  tabBtns.forEach(b=>b.classList.toggle('active',b.getAttribute('data-tab')===tabId));
+  renderPreview();
+}
+tabBtns.forEach(b=>b.addEventListener('click',()=>switchTab(b.getAttribute('data-tab'))));
+renderPreview();
+</script>
+</body>
+</html>
