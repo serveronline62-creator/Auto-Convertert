@@ -34,12 +34,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .page-label{position:absolute;top:2mm;left:3mm;background:#1e293b;color:white;font-size:10px;padding:3px 8px;border-radius:12px;z-index:5}
 .grid-3x3{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;padding:6mm;padding-top:9mm;width:210mm;max-width:100%;align-content:start}
 .grid-custom{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;padding:6mm;padding-top:9mm;width:210mm;max-width:100%;align-items:start}
-.photo-card{border:0.8mm solid #000;background:#fff;display:block;overflow:hidden;position:relative;padding:0;width:100%;box-sizing:border-box}
+/* ===== GARIS TABEL DIBUAT LEBIH TIPIS (0.8mm -> 0.3mm) ===== */
+.photo-card{border:0.3mm solid #000;background:#fff;display:block;overflow:hidden;position:relative;padding:0;width:100%;box-sizing:border-box}
 .grid-3x3 .photo-card{aspect-ratio:64.6667/93.6667;min-height:40mm;display:flex;align-items:center;justify-content:center}
 .grid-3x3 .photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#fff}
 .grid-custom .photo-card{height:auto;min-height:15mm}
 .grid-custom .photo-card img{position:relative;width:100%;height:auto;display:block;object-fit:contain;object-position:top center;background:#fff}
-.empty-cell{background:#f8fafc;border:0.8mm solid #000;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:.8rem;aspect-ratio:64.6667/93.6667}
+.empty-cell{background:#f8fafc;border:0.3mm solid #000;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:.8rem;aspect-ratio:64.6667/93.6667}
 .img-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:11px;background:#f8fafc;z-index:1}
 .barcode-badge{position:absolute;bottom:4px;left:4px;background:#f97316;color:white;font-size:10px;padding:2px 7px;border-radius:12px;z-index:3;font-weight:700}
 .barcode-badge.satu{background:#16a34a}.barcode-badge.banyak{background:#C62828}
@@ -255,13 +256,14 @@ async function generatePDF(tabType){
           pdf.addImage(src,'JPEG',cellX,cellY,CELL_W,CELL_H_TAP1,undefined,'FAST'); 
           
           pdf.setDrawColor(0,0,0); 
-          pdf.setLineWidth(0.8); 
+          // ===== GARIS TABEL PDF DIBUAT LEBIH TIPIS (0.8 -> 0.3) =====
+          pdf.setLineWidth(0.3); 
           pdf.rect(cellX,cellY,CELL_W,CELL_H_TAP1); 
         } 
       }
     } else {
       let y=MARGIN, col=0, rowH=0, x=MARGIN;
-      for(let si=0;si<images.length;si++){ const item=images[si]; const src=typeof item==='string'?item:item.src; const info=await getImageInfo(src); const sc=getScaleTap2(info); const dw=r2(info.w*sc), dh=r2(info.h*sc); const cellH=r2(dh+1); if(col===3){ col=0; x=MARGIN; y=r2(y+rowH+GAP); rowH=0; if(y+cellH>297-MARGIN){ pdf.addPage(); y=MARGIN; } } if(si>0 && col===0 && y+cellH>297-MARGIN){ pdf.addPage(); y=MARGIN; } pdf.setDrawColor(0,0,0); pdf.setLineWidth(0.8); pdf.rect(r2(x),r2(y),CELL_W,cellH); pdf.addImage(src,'JPEG',r2(x+(CELL_W-dw)/2),r2(y+0.5),dw,dh,undefined,'FAST'); rowH=Math.max(rowH,cellH); col++; x=r2(x+CELL_W+GAP); }
+      for(let si=0;si<images.length;si++){ const item=images[si]; const src=typeof item==='string'?item:item.src; const info=await getImageInfo(src); const sc=getScaleTap2(info); const dw=r2(info.w*sc), dh=r2(info.h*sc); const cellH=r2(dh+1); if(col===3){ col=0; x=MARGIN; y=r2(y+rowH+GAP); rowH=0; if(y+cellH>297-MARGIN){ pdf.addPage(); y=MARGIN; } } if(si>0 && col===0 && y+cellH>297-MARGIN){ pdf.addPage(); y=MARGIN; } pdf.setDrawColor(0,0,0); pdf.setLineWidth(0.3); pdf.rect(r2(x),r2(y),CELL_W,cellH); pdf.addImage(src,'JPEG',r2(x+(CELL_W-dw)/2),r2(y+0.5),dw,dh,undefined,'FAST'); rowH=Math.max(rowH,cellH); col++; x=r2(x+CELL_W+GAP); }
     }
     const date=new Date().toISOString().slice(0,10); pdf.save(`Label Komponen Bekas_${tabType==='grid'?'TAP1':'TAP2'}_${date}.pdf`); showToast('✅ PDF berhasil dibuat!');
   }catch(err){ console.error(err); showToast('Gagal membuat PDF',true); } finally{ setLoader(false); btn.disabled=false; resetBtn.disabled=false; }
